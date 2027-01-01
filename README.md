@@ -15,3 +15,8 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+
+## Deployment (Render / Railway)
+- `Procfile` and `requirements.txt` are included for Python/Django hosts (Render, Railway).
+- Set environment variables from `.env.example` (`SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`).
+- **Note on Vercel:** Vercel serverless functions do not support persistent SQLite databases or large `media/` ISL video batches (>50–100 MB), which is why a bare Vercel deployment shows 404. Use Render or Railway for the live Django server.
