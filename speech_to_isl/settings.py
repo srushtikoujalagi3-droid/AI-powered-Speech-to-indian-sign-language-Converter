@@ -27,12 +27,12 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'PASTE_YOUR_EXISTING_SECRET_KEY_HERE')
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = [
-    h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,.onrender.com').split(',') if h.strip()
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,.onrender.com,.vercel.app').split(',') if h.strip()
 ]
 
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [
-        o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', 'https://*.onrender.com').split(',') if o.strip()
+        o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', 'https://*.onrender.com,https://*.vercel.app').split(',') if o.strip()
     ]
 
 
