@@ -28,3 +28,8 @@ dashboard/static/dashboard/images/signs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# AI Gateway Demo
+.env.local
+ai-gateway-demo/.env.local
+ai-gateway-demo/node_modules/
