@@ -1,0 +1,30 @@
+# Virtual environments
+venv/
+venv314/
+.venv/
+
+# Environment & secrets
+.env
+*.env
+*client_secret*.json
+*credentials*.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database & logs
+*.sqlite3
+*.log
+ml_models/tmp_uploads/
+
+# Large media / sign video batches (>50-100 MB)
+media/
+dashboard/static/dashboard/images/signs/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

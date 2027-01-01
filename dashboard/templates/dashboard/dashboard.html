@@ -1,0 +1,3025 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Speech to ISL | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}?v=6.8">
+
+    <style>
+        :root {
+            --background: #F7F5FC;
+            --panel: #FFFFFF;
+            --border: #E5DDF2;
+            --text: #302747;
+            --muted: #79718C;
+            --purple: #9575CD;
+            --blue: #8298D8;
+            --green: #429B7A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            width: 256px;
+            flex-shrink: 0;
+            padding: 24px 16px;
+            background: linear-gradient(180deg, #F3EFFB 0%, #ECE6F7 100%);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 10px 24px;
+            border-bottom: 1px solid rgba(213, 200, 236, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #9575CD, #8298D8);
+            box-shadow: 0 8px 18px rgba(123, 95, 196, 0.24);
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 3px;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .nav-heading {
+            color: #7D7198;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 18px 12px 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 13px;
+            margin: 3px 0;
+            border-radius: 11px;
+            border-left: 3px solid transparent;
+            color: #5C5073;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.65);
+            color: #412D6B;
+        }
+
+        .nav-link.active {
+            background: #FFFFFF;
+            color: #4A327A;
+            border-left: 3px solid #7E65D6;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(64, 46, 108, 0.07);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .upgrade-card {
+            padding: 16px;
+            border: 1px solid #DED0F2;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #FFFFFF, #F5EFFC);
+            box-shadow: 0 4px 14px rgba(64, 46, 108, 0.04);
+        }
+
+        .upgrade-card h3 {
+            font-size: 13px;
+            color: var(--text);
+            margin: 0 0 6px;
+        }
+
+        .upgrade-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            margin-left: 0;
+            padding: 24px 32px 38px;
+            background: var(--background);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+            padding: 16px 22px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(64, 46, 108, 0.04);
+        }
+
+        .welcome h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: var(--text);
+            margin: 0 0 4px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            width: 220px;
+            height: 40px;
+            padding: 0 14px;
+            color: var(--text);
+            background: #FAF9FD;
+            border: 1px solid #DDD3EE;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .search-box:focus {
+            background: #FFFFFF;
+            border-color: #7E65D6;
+            box-shadow: 0 0 0 3px rgba(149, 117, 205, 0.18);
+        }
+
+        .icon-button,
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .icon-button {
+            background: #FAF9FD;
+            border: 1px solid #DDD3EE;
+            color: #5C5073;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .icon-button:hover {
+            background: #EFE8FA;
+            border-color: var(--purple);
+        }
+
+        .user-avatar {
+            border-radius: 50%;
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8668CC, #748AD6);
+            box-shadow: 0 4px 12px rgba(123, 95, 196, 0.26);
+        }
+
+        .topbar-actions .btn {
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 21px 18px;
+            border-radius: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            font-size: 21px;
+        }
+
+        .stat-icon.purple {
+            background: #E9DFF8;
+        }
+
+        .stat-icon.blue {
+            background: #E1EAFB;
+        }
+
+        .stat-icon.pink {
+            background: #F7E5F1;
+        }
+
+        .stat-icon.cyan {
+            background: #DFF3F0;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0 0 8px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin: 0 0 7px;
+        }
+
+        .stat-change {
+            color: var(--green);
+            font-size: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(280px, .9fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            min-width: 0;
+            box-shadow: 0 10px 28px rgba(64, 46, 108, 0.05);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #F1ECF9;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 5px;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .live-badge {
+            color: #266E54;
+            background: #E5F6EE;
+            border: 1px solid #BCE5D3;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .language-select {
+            width: 100%;
+            padding: 12px;
+            color: var(--text);
+            background: #FAF9FD;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        .speech-box {
+            min-height: 150px;
+            padding: 17px;
+            border: 1px solid #E2D9F1;
+            background: linear-gradient(180deg, #FCFBFE 0%, #F7F4FC 100%);
+            border-radius: 13px;
+        }
+
+        .speech-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #695D82;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        #speechOutput {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+            font-size: 14px;
+            min-height: 65px;
+        }
+
+        .converter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid #DFD5F0;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #4A3973;
+            background: #F2ECF9;
+            transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #E8DDF6;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            color: white;
+            border-color: transparent;
+            background: linear-gradient(110deg, #8668CC, #748AD6);
+            box-shadow: 0 6px 16px rgba(123, 95, 196, 0.24);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(110deg, #7A5CC3, #687FD0);
+            box-shadow: 0 8px 20px rgba(123, 95, 196, 0.30);
+        }
+
+        .btn-danger {
+            background: #FCEBF2;
+            border-color: #F0CEDD;
+            color: #9A3B62;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #F8DCE8;
+        }
+
+        .btn:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 17px;
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pipeline-step {
+            text-align: center;
+            padding: 15px 8px;
+            background: #FAF8FD;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .pipeline-step span {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .pipeline-step strong {
+            font-size: 10px;
+        }
+
+        .pipeline-step p {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 6px 0 0;
+        }
+
+        .avatar-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 255px;
+            padding: 15px;
+            border-radius: 13px;
+            background: radial-gradient(circle at center, #F0E8FB 0%, #F8F5FC 65%, #FFFFFF 100%);
+            border: 1px solid #E5DDF2;
+        }
+
+        .avatar-stage img {
+            display: block;
+            width: 100%;
+            max-width: 235px;
+            height: 235px;
+            object-fit: contain;
+        }
+
+        .sign-info {
+            padding: 15px;
+            margin-top: 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #FAF9FD;
+        }
+
+        .sign-info small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .sign-info h3 {
+            font-size: 19px;
+            margin: 7px 0;
+        }
+
+        .sign-info p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .section-title {
+            font-size: 17px;
+            margin: 3px 0 17px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .action-card {
+            display: block;
+            padding: 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            text-align: left;
+            color: var(--text);
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .action-card .action-icon {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .action-card strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .action-card span:last-child {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            padding: 12px 0;
+        }
+
+        .progress-track {
+            height: 8px;
+            border-radius: 20px;
+            background: #ECE6F5;
+            overflow: hidden;
+            margin: 13px 0 9px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #9575CD, #8298D8);
+            border-radius: inherit;
+        }
+
+        .progress-caption {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .emergency-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            padding: 23px;
+            margin-top: 5px;
+            border: 1px solid #EBD1E0;
+            border-radius: 15px;
+            background: linear-gradient(110deg, #F8EAF3, #F0EAF9);
+        }
+
+        .emergency-banner h2 {
+            font-size: 17px;
+            margin: 0 0 8px;
+        }
+
+        .emergency-banner p {
+            color: #7E5B73;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .emergency-button {
+            flex-shrink: 0;
+            background: #B85B82;
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 15px;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .app-section {
+            display: none;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .simple-card {
+            padding: 25px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 15px;
+        }
+
+        .simple-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .simple-card p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        /* HISTORY TABLE */
+        .history-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        .history-table th {
+            padding: 14px;
+            background: #F0ECF8;
+            color: #503A79;
+            font-size: 12px;
+        }
+
+        .history-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .history-table tbody tr:hover {
+            background: #FAF8FD;
+        }
+
+        .history-count {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #E9DFF8;
+            color: #503A79;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .footer {
+            padding: 22px 0 0;
+            color: #8C829D;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 1100px) {
+            .sidebar {
+                width: 215px;
+            }
+
+            .main-content {
+                padding: 22px 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .brand {
+                padding-bottom: 12px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .nav-heading {
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 9px;
+                font-size: 11px;
+                border-left: none;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 16px;
+            }
+
+            .topbar-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 13px 10px;
+                gap: 9px;
+            }
+
+            .stat-icon {
+                width: 37px;
+                height: 37px;
+                font-size: 17px;
+            }
+
+            .stat-card h2 {
+                font-size: 22px;
+            }
+
+            .stat-card p {
+                font-size: 10px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .pipeline {
+                gap: 6px;
+            }
+
+            .pipeline-step strong {
+                font-size: 9px;
+            }
+
+            .emergency-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        .text-input-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .text-input-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px 13px;
+            color: var(--text);
+            background: #FAF9FD;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .isl-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px;
+            margin-bottom: 22px;
+            background: #F4F0FC;
+            border: 1px solid #E4DCF5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(64, 46, 108, 0.04);
+        }
+
+        .isl-tab-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #5C5073;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+        }
+
+        .isl-tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text);
+        }
+
+        .isl-tab-btn.active {
+            color: #FFFFFF;
+            background: linear-gradient(110deg, #8668CC, #748AD6);
+            box-shadow: 0 4px 14px rgba(123, 95, 196, 0.28);
+        }
+
+        .isl-subpanel {
+            display: none;
+        }
+
+        .isl-subpanel.active {
+            display: block;
+        }
+
+        .isl-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.22fr) minmax(300px, 0.88fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .isl-camera-stage {
+            position: relative;
+            min-height: 330px;
+            border-radius: 18px;
+            border: 1px solid #D9CEF0;
+            background: radial-gradient(circle at center, #2B2240 0%, #171224 100%);
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(64, 46, 108, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .isl-camera-stage img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+        }
+
+        #reverse .converter-controls {
+            margin-top: 14px;
+            gap: 10px;
+        }
+
+        #reverse .status-row {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #FAF8FD;
+            border: 1px solid #EAE3F6;
+            font-size: 12.5px;
+            color: #62567A;
+        }
+
+        .isl-prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .isl-metric-box {
+            padding: 16px 18px;
+            border: 1px solid #E2D9F1;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FD 100%);
+            box-shadow: 0 4px 14px rgba(64, 46, 108, 0.04);
+        }
+
+        .isl-metric-box small {
+            display: block;
+            color: #6E6287;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            margin-bottom: 6px;
+        }
+
+        .isl-metric-box strong {
+            display: block;
+            font-size: 21px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .isl-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border: 1px solid #E2D9F1;
+            border-radius: 13px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FD 100%);
+            box-shadow: 0 4px 12px rgba(64, 46, 108, 0.03);
+            margin-bottom: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .isl-toggle-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #7B5FC4;
+            cursor: pointer;
+        }
+
+        #reverse .speech-box {
+            border: 1px solid #E2D9F1;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FD 100%);
+            box-shadow: 0 4px 14px rgba(64, 46, 108, 0.04);
+        }
+
+        #islLiveTranslation {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .isl-dropzone {
+            border: 2px dashed #CBBCE8;
+            border-radius: 18px;
+            padding: 40px 24px;
+            text-align: center;
+            background: linear-gradient(180deg, #FCFBFF 0%, #F6F2FC 100%);
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .isl-dropzone:hover,
+        .isl-dropzone.dragover {
+            border-color: #7E65D6;
+            background: #F1ECF9;
+            box-shadow: 0 6px 20px rgba(121, 103, 232, 0.12);
+        }
+
+        .isl-supported-card {
+            margin-top: 22px;
+            padding: 16px 18px;
+            background: #FAF8FD;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .isl-supported-label {
+            display: block;
+            color: #5D5375;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .isl-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .isl-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid #E2D8F3;
+            color: #4A3973;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(64, 46, 108, 0.03);
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+            user-select: none;
+        }
+
+        .isl-chip:hover {
+            background: #EFE8FA;
+            border-color: #9575CD;
+            color: #302747;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(123, 95, 196, 0.14);
+        }
+
+        .isl-chip:active {
+            transform: translateY(0);
+            background: #E5DAF7;
+        }
+
+        .isl-chip-btn {
+            cursor: pointer;
+        }
+
+        @media (max-width: 960px) {
+            .isl-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'dashboard/css/glass_3d.css' %}?v=2.8">
+    <link rel="stylesheet" href="{% static 'dashboard/css/theme-3d-glass.css' %}?v=2.6">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <a href="{% url 'dashboard' %}" class="brand">
+                <div class="brand-icon">🤟</div>
+                <div>
+                    <h2>Speech to ISL</h2>
+                    <p>Indian Sign Language Converter</p>
+                </div>
+            </a>
+
+            <nav>
+                <div class="nav-heading">MAIN</div>
+                <a href="#overview" class="nav-link active" data-section="overview"><span class="nav-icon">▦</span>
+                    Dashboard</a>
+                <a href="#converter" class="nav-link" data-section="converter"><span class="nav-icon">🎙</span> Speech
+                    to ISL</a>
+                <a href="#reverse" class="nav-link" data-section="reverse"><span class="nav-icon">📷</span> ISL to
+                    Text</a>
+                <a href="#learning" class="nav-link" data-section="learning"><span class="nav-icon">📚</span> ISL
+                    Learning</a>
+                <a href="#emergency" class="nav-link" data-section="emergency"><span class="nav-icon">🚨</span>
+                    Emergency</a>
+
+                <div class="nav-heading">PERSONAL</div>
+                <a href="#history" class="nav-link" data-section="history"><span class="nav-icon">◷</span> History</a>
+                <a href="#favorites" class="nav-link" data-section="favorites"><span class="nav-icon">★</span>
+                    Favorites</a>
+                <a href="#profile" class="nav-link" data-section="profile"><span class="nav-icon">◉</span> Profile</a>
+                <a href="#settings" class="nav-link" data-section="settings"><span class="nav-icon">⚙</span>
+                    Settings</a>
+
+                <div class="nav-heading">SUPPORT</div>
+                <a href="#help" class="nav-link" data-section="help"><span class="nav-icon">?</span> Help & Support</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="upgrade-card" role="region" aria-label="Accessibility First quick controls">
+                    <h3>✨ Accessibility First</h3>
+                    <p>Quick display controls synced with Settings.</p>
+                    <div class="a11y-quick-controls">
+                        <div class="a11y-font-group" role="group" aria-label="Text size">
+                            <button type="button" class="a11y-btn" id="sidebarFontDecrease"
+                                aria-label="Decrease text size" aria-pressed="false">A-</button>
+                            <button type="button" class="a11y-btn" id="sidebarFontReset"
+                                aria-label="Reset text size to medium" aria-pressed="true">Reset</button>
+                            <button type="button" class="a11y-btn" id="sidebarFontIncrease"
+                                aria-label="Increase text size" aria-pressed="false">A+</button>
+                        </div>
+                        <button type="button" class="a11y-toggle-btn" id="sidebarHighContrastBtn"
+                            aria-label="Toggle High Contrast Mode" aria-pressed="false">
+                            High Contrast: Off
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="welcome">
+                    <h1>Welcome back, {{ request.user.username }} 👋</h1>
+                    <p>Let's make communication more accessible today.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <input type="search" class="search-box" id="dashboardSearch" placeholder="Search dashboard...">
+                    <button class="icon-button" type="button" aria-label="Notifications">♧</button>
+                    <div class="user-avatar">{{ request.user.username|first|upper }}</div>
+                    <a class="btn" href="{% url 'logout' %}">Logout ↗</a>
+                </div>
+            </header>
+
+            <!-- DASHBOARD OVERVIEW -->
+            <section id="overview" class="app-section active">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">🎙</div>
+                        <div>
+                            <p>Speech Conversions</p>
+                            <h2 id="conversionCount">{{ speech_conversions }}</h2>
+                            <span class="stat-change">Your saved conversions</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📚</div>
+                        <div>
+                            <p>Signs Learned</p>
+                            <h2 id="signsLearnedCount">{{ signs_learned }}</h2>
+                            <span class="stat-change">Learning progress</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon pink">★</div>
+                        <div>
+                            <p>Favorites</p>
+                            <h2 id="favoritesCount">{{ favorites }}</h2>
+                            <span class="stat-change">Your saved signs</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon cyan">🌐</div>
+                        <div>
+                            <p>Language</p>
+                            <h2>{{ languages }}</h2>
+                            <span class="stat-change">English only</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-grid">
+
+                    <div>
+
+                        <div class="panel" id="speechConverterPanel" data-save-url="{% url 'save_conversion' %}"
+                            data-search-url="{% url 'search_sign' %}" data-favorite-url="{% url 'toggle_favorite' %}"
+                            data-learn-url="{% url 'mark_sign_learned' %}">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2>🎙 Speech to Indian Sign Language</h2>
+                                    <p>Speak naturally and view the recognized text.</p>
+                                </div>
+                                <span class="live-badge" id="recognitionBadge">● Ready</span>
+                            </div>
+
+                            <span class="field-label">Speech language</span>
+                            <span class="language-pill" aria-label="Speech language: English">English</span>
+                            <input type="hidden" id="languageSelect" value="English">
+
+                            <div class="speech-box">
+                                <div class="speech-box-header">
+                                    <span>YOUR SPEECH</span>
+                                    <span><span id="wordCount">0</span> words</span>
+                                </div>
+
+                                <div id="speechOutput" aria-live="polite">
+                                    Your recognized speech will appear here...
+                                </div>
+                            </div>
+
+                            <div class="converter-controls">
+                                <button type="button" id="startButton" class="btn btn-primary">🎙 Start
+                                    Speaking</button>
+                                <button type="button" id="stopButton" class="btn btn-danger" disabled>■ Stop</button>
+                                <button type="button" id="clearButton" class="btn">✕ Clear</button>
+                            </div>
+
+                            <div class="text-input-row">
+                                <input type="text" id="manualTextInput"
+                                    placeholder="Or type words/sentence (e.g. hello please help water)...">
+                                <button type="button" id="convertTextButton" class="btn btn-primary">
+                                    Convert Text →
+                                </button>
+                            </div>
+
+                            <div class="status-row">
+                                <span id="speechStatus">Ready to listen</span>
+                                <span>Duration: <strong id="speechTimer">00:00</strong></span>
+                            </div>
+
+                            <div class="pipeline">
+                                <div class="pipeline-step">
+                                    <span>🎤</span>
+                                    <strong>Speech Recognition</strong>
+                                    <p>Voice to text</p>
+                                </div>
+
+                                <div class="pipeline-step">
+                                    <span>🧠</span>
+                                    <strong>NLP Processing</strong>
+                                    <p>Text preparation</p>
+                                </div>
+
+                                <div class="pipeline-step">
+                                    <span>🤟</span>
+                                    <strong>ISL Conversion</strong>
+                                    <p>Sign mapping</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <h2 class="section-title">Quick Actions</h2>
+
+                        <div class="quick-actions">
+
+                            <a href="#converter" class="action-card" data-section="converter">
+                                <span class="action-icon">🎙️</span>
+                                <strong>Start Conversion</strong>
+                                <span>Convert spoken words into text.</span>
+                            </a>
+
+                            <a href="#reverse" class="action-card" data-section="reverse">
+                                <span class="action-icon">📷</span>
+                                <strong>ISL to Text</strong>
+                                <span>Open the reverse-conversion prototype.</span>
+                            </a>
+
+                            <a href="#learning" class="action-card" data-section="learning">
+                                <span class="action-icon">📚</span>
+                                <strong>Learn ISL</strong>
+                                <span>Explore sign-language learning.</span>
+                            </a>
+
+                            <a href="#emergency" class="action-card" data-section="emergency">
+                                <span class="action-icon">🚨</span>
+                                <strong>Emergency Phrases</strong>
+                                <span>Open essential communication phrases.</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2>Live ISL Visualization</h2>
+                                    <p>Sign output for mapped words.</p>
+                                </div>
+                                <span class="live-badge">Preview</span>
+                            </div>
+
+                            <div class="avatar-stage">
+
+                                <video id="currentSign" controls autoplay muted playsinline
+                                    style="display:none; width:100%; max-width:350px; height:235px; object-fit:contain; border-radius:12px;">
+                                </video>
+
+                                <img id="currentSignImage" alt="ISL Sign Illustration"
+                                    style="display:none; width:100%; max-width:350px; height:235px; object-fit:contain; border-radius:12px;">
+
+                                <div id="avatarFallback" style="text-align:center;color:#79718C;">
+                                    <div style="font-size:52px;">🤟</div>
+                                    <p id="fallbackMessage">Speak a word to display its sign.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="sign-info">
+                                <small>CURRENT SIGN</small>
+                                <h3 id="signWord">Waiting...</h3>
+                                <p id="signMeaning">Speak a word to search for its sign.</p>
+                            </div>
+
+                            <div class="status-row">
+                                <span id="signStatus">Waiting for speech</span>
+                                <span id="signPosition"></span>
+                            </div>
+
+                            <div class="converter-controls" style="margin-top:13px;">
+                                <button type="button" class="btn" style="flex:1;" id="learnSignButton">
+                                    📖 Mark Learned
+                                </button>
+                                <button type="button" class="btn" style="flex:1;" id="favoriteSignButton">
+                                    ★ Favorite
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2>ISL Learning Progress</h2>
+                                    <p>Your completed learning activities.</p>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size:25px;margin:0;" id="overviewSignsLearned">{{ signs_learned }}</h3>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" id="learningProgressBar"
+                                    data-progress="{{ learning_progress_pct }}"></div>
+                            </div>
+
+                            <div class="progress-caption">
+                                <span id="learningProgressText">{{ signs_learned }} / {{ total_signs_count }} signs
+                                    learned</span>
+                                <span id="learningProgressPctOverview">{{ learning_progress_pct }}%</span>
+                            </div>
+
+                            <button class="btn" type="button" data-section="learning"
+                                style="width:100%;margin-top:17px;">
+                                Continue Learning →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel" style="margin-top:5px;">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Conversions</h2>
+                            <p>Your recent speech-conversion activity.</p>
+                        </div>
+
+                        <button class="btn" type="button" data-section="history">
+                            View History →
+                        </button>
+                    </div>
+
+                    <div id="recentConversions">
+
+                        {% for item in conversion_history|slice:":5" %}
+                        <div class="history-table" style="padding:12px 0;">
+                            <strong>{{ item.recognized_speech }}</strong>
+                            <span style="color:#79718C;font-size:11px;">
+                                — {{ item.language }} · {{ item.created_at|date:"d M Y, h:i A" }}
+                            </span>
+                        </div>
+                        {% empty %}
+                        <div class="empty-state">
+                            Your recent conversions will be displayed here.
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="emergency-banner">
+
+                    <div>
+                        <h2>🚨 Emergency Communication</h2>
+                        <p>Access essential emergency phrases for quick communication.</p>
+                    </div>
+
+                    <button class="emergency-button" type="button" data-section="emergency">
+                        Open Emergency Phrases →
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- SPEECH TO ISL -->
+            <section id="converter" class="app-section">
+
+                <div class="simple-card">
+                    <h2>🎙 Speech &amp; Text to ISL ({{ total_signs_count }} Signs Indexed)</h2>
+
+                    <p>
+                        Use the speech or text converter on the Dashboard to translate spoken or typed English words
+                        into Indian Sign Language videos and sign illustrations.
+                    </p>
+
+                    <button class="btn btn-primary" type="button" data-section="overview">
+                        Open Speech &amp; Text Converter →
+                    </button>
+
+                    {% if available_sign_words %}
+                    <div class="sign-index-toolbar">
+                        <input type="search" id="signIndexSearchInput" class="search-box"
+                            placeholder="Search {{ total_signs_count }} indexed signs..." style="min-width:220px;">
+                        <div class="history-filter-pills" id="signIndexCatPills" role="group"
+                            aria-label="Quick category filter">
+                            <button type="button" class="history-pill-btn active" data-sign-cat="all">All</button>
+                            <button type="button" class="history-pill-btn" data-sign-cat="numbers">Numbers</button>
+                            <button type="button" class="history-pill-btn" data-sign-cat="everyday">Everyday</button>
+                            <button type="button" class="history-pill-btn"
+                                data-sign-cat="academic">Academic/Legal</button>
+                        </div>
+                        <span id="signIndexResultCount"
+                            style="font-size:12.5px;color:var(--text-secondary);font-weight:600;"></span>
+                    </div>
+                    <div class="sign-alpha-bar" id="signIndexAlphaBar" role="group"
+                        aria-label="Filter by starting letter"></div>
+                    <div class="sign-index-grid" id="signIndexGrid"></div>
+                    <div class="history-pagination" id="signIndexPagination"></div>
+                    <div id="signIndexSourceList" style="display:none;">
+                        {% for word in available_sign_words %}
+                        <span data-word="{{ word }}"></span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+
+            </section>
+
+            <!-- ISL TO TEXT -->
+            <section id="reverse" class="app-section" data-health-url="{% url 'isl_health' %}"
+                data-start-url="{% url 'isl_start_camera' %}" data-stop-url="{% url 'isl_stop_camera' %}"
+                data-feed-url="{% url 'isl_video_feed' %}" data-prediction-url="{% url 'isl_current_prediction' %}"
+                data-clear-url="{% url 'isl_clear_prediction' %}" data-upload-url="{% url 'isl_upload_video' %}"
+                data-save-url="{% url 'isl_save_translation' %}" data-predict-frame-url="{% url 'isl_predict_frame' %}"
+                data-reset-url="{% url 'isl_reset_sequence' %}">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>📷 Indian Sign Language to Text &amp; Speech</h2>
+                            <p>Real-time MediaPipe + LSTM hand gesture recognition and video upload translation.</p>
+                        </div>
+                        <span class="live-badge" id="mlStatusBadge">● Ready</span>
+                    </div>
+
+                    <div class="isl-tabs">
+                        <button type="button" class="isl-tab-btn active" data-isl-tab="live">
+                            📹 Live Camera Recognition
+                        </button>
+                        <button type="button" class="isl-tab-btn" data-isl-tab="upload">
+                            🎞 Upload Sign Video
+                        </button>
+                    </div>
+
+                    <!-- LIVE CAMERA TAB -->
+                    <div id="islTabLive" class="isl-subpanel active">
+                        <div class="isl-grid">
+                            <div>
+                                <div class="isl-camera-stage" id="islCameraStage"
+                                    style="position:relative;aspect-ratio:4/3;">
+                                    <button type="button" id="islFullscreenBtn" class="btn isl-fullscreen-btn"
+                                        aria-label="Toggle Full-Screen Camera">⛶ Full Screen</button>
+                                    <span class="isl-corner isl-corner-tl" aria-hidden="true"></span>
+                                    <span class="isl-corner isl-corner-tr" aria-hidden="true"></span>
+                                    <span class="isl-corner isl-corner-bl" aria-hidden="true"></span>
+                                    <span class="isl-corner isl-corner-br" aria-hidden="true"></span>
+                                    <video id="islCameraPreview" autoplay playsinline muted
+                                        style="width:100%;height:100%;object-fit:fill;display:none;transform:scaleX(-1);border-radius:12px;"></video>
+                                    <canvas id="islSkeletonCanvas"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;border-radius:12px;"></canvas>
+                                    <img id="islVideoFeed" alt="Live ISL Camera Feed"
+                                        style="display:none;width:100%;max-height:380px;object-fit:contain;">
+                                    <div id="islCameraPlaceholder" class="isl-camera-placeholder">
+                                        <div class="isl-camera-badge" aria-hidden="true">📷</div>
+                                        <p class="isl-camera-helper">Click <strong>Start Camera</strong> to begin
+                                            live ISL hand gesture detection.</p>
+                                    </div>
+                                </div>
+
+                                <div class="converter-controls">
+                                    <button type="button" id="islStartCameraBtn" class="btn btn-primary">▶ Start
+                                        Camera</button>
+                                    <button type="button" id="islPauseCameraBtn" class="btn" disabled>⏸ Pause</button>
+                                    <button type="button" id="islStopCameraBtn" class="btn btn-danger" disabled>■ Stop
+                                        Camera</button>
+                                    <button type="button" id="islClearBtn" class="btn">✕ Clear</button>
+                                </div>
+
+                                <div class="status-row isl-status-bar">
+                                    <span class="isl-status-dot" aria-hidden="true"></span>
+                                    <span id="islRecognitionStatusBadge" class="isl-rec-badge idle">Idle</span>
+                                    <span id="cameraStatus">Camera is off. Click Start Camera when ready.</span>
+                                </div>
+
+                                <details class="isl-camera-guide">
+                                    <summary>📷 Camera &amp; Signing Tips</summary>
+                                    <ul>
+                                        <li><strong>Hand Positioning:</strong> Keep your signing hand(s) centered inside
+                                            the frame.</li>
+                                        <li><strong>Lighting:</strong> Use even front lighting; avoid strong backlight
+                                            behind you.</li>
+                                        <li><strong>Distance:</strong> Sit ~1.5–2.5 ft from the camera so fingers are
+                                            clearly visible.</li>
+                                    </ul>
+                                </details>
+                            </div>
+
+                            <div>
+                                <div class="isl-prediction-grid">
+                                    <div class="isl-metric-box isl-metric-sign">
+                                        <small>CURRENT SIGN</small>
+                                        <strong id="islCurrentSign">-</strong>
+                                    </div>
+                                    <div class="isl-metric-box isl-metric-confidence">
+                                        <small>CONFIDENCE</small>
+                                        <strong id="islConfidence">0%</strong>
+                                        <div class="isl-confidence-track" aria-hidden="true">
+                                            <div class="isl-confidence-fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="isl-toggle-row">
+                                    <span>🔊 Auto-Speak Recognized Signs</span>
+                                    <label class="isl-switch" aria-label="Auto-Speak Recognized Signs">
+                                        <input type="checkbox" id="islTtsToggle" checked>
+                                        <span class="isl-switch-slider" aria-hidden="true"></span>
+                                    </label>
+                                </div>
+
+                                <div class="isl-threshold-row">
+                                    <label for="islConfidenceThreshold">🎯 Confidence Threshold: <strong
+                                            id="islConfidenceThresholdValue">75%</strong></label>
+                                    <input type="range" id="islConfidenceThreshold" min="50" max="90" step="5"
+                                        value="75">
+                                </div>
+
+                                <div class="speech-box isl-transcript-card">
+                                    <div class="speech-box-header">
+                                        <span>TRANSLATED SENTENCE</span>
+                                        <span id="islSpeakingBadge"
+                                            style="display:none;color:#348268;font-weight:700;">● Speaking</span>
+                                    </div>
+                                    <div id="islLiveTranslation" style="font-size:14px;line-height:1.7;">
+                                        Start camera to see live sign translations...
+                                    </div>
+                                </div>
+
+                                <div class="converter-controls">
+                                    <button type="button" id="islSpeakAllBtn" class="btn btn-primary">🔊 Speak
+                                        Translation</button>
+                                    <button type="button" id="islUndoSignBtn" class="btn" disabled>↶ Undo Last
+                                        Sign</button>
+                                    <button type="button" id="islSaveLiveBtn" class="btn">💾 Save to History</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIDEO UPLOAD TAB -->
+                    <div id="islTabUpload" class="isl-subpanel">
+                        <div class="isl-pipeline-bar"
+                            style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:8px 12px;border-radius:12px;background:rgba(244,239,255,0.88);border:1px solid rgba(124,58,237,0.18);font-size:12px;font-weight:600;color:#4C1D95;">
+                            <span>1. Upload</span>
+                            <span aria-hidden="true">→</span>
+                            <span>2. MediaPipe Landmarks</span>
+                            <span aria-hidden="true">→</span>
+                            <span>3. LSTM Classification</span>
+                        </div>
+                        <div class="isl-grid isl-studio-grid">
+                            <div>
+                                <div id="islDropZone" class="isl-dropzone">
+                                    <div style="font-size:40px;margin-bottom:8px;">📤</div>
+                                    <p style="margin:0 0 6px;font-weight:700;">Drop an ISL sign video here or click to
+                                        browse</p>
+                                    <p style="margin:0;font-size:12px;color:var(--muted);">Supports MP4, AVI, MOV, WebM
+                                    </p>
+                                    <input type="file" id="islVideoInput" accept="video/*" style="display:none;">
+                                </div>
+                                <video id="islUploadPreview" controls muted playsinline
+                                    style="display:none;width:100%;max-height:180px;border-radius:12px;margin-top:10px;background:#0f0b1d;"></video>
+                                <p id="islUploadStatus" style="margin-top:12px;font-size:12px;color:var(--muted);">
+                                    Select a video file to run offline MediaPipe + LSTM prediction.
+                                </p>
+                            </div>
+
+                            <div class="isl-result-card">
+                                <div class="speech-box" style="min-height:160px;">
+                                    <div class="speech-box-header">
+                                        <span>VIDEO TRANSLATION RESULT</span>
+                                        <span id="islUploadFrames"></span>
+                                    </div>
+                                    <div id="islUploadResult"
+                                        style="font-size:14px;line-height:1.7;color:var(--muted);">
+                                        Uploaded video predictions will appear here...
+                                    </div>
+                                    <div style="margin-top:12px;">
+                                        <div
+                                            style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                                            <span>Confidence Gate (≥ 75%)</span>
+                                            <span id="islUploadGateBadge" class="isl-rec-badge idle">Pending</span>
+                                        </div>
+                                        <div class="isl-confidence-bar"><span id="islUploadConfidenceBar"
+                                                style="width:0%;"></span></div>
+                                    </div>
+                                </div>
+
+                                <div class="converter-controls result-actions">
+                                    <button type="button" id="tryAnotherVideoBtn" class="btn-try-another">↻ Try Another
+                                        Video</button>
+                                    <button type="button" id="islSpeakUploadBtn" class="btn btn-primary" disabled>🔊
+                                        Speak Result</button>
+                                    <button type="button" id="islDownloadResultBtn" class="btn" disabled>⬇ Download
+                                        JSON</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LEARNING -->
+            <section id="learning" class="app-section" data-signs-url="{% url 'learning_signs_api' %}"
+                data-quiz-url="{% url 'learning_quiz_api' %}"
+                data-quiz-submit-url="{% url 'learning_quiz_submit_api' %}"
+                data-quiz-stats-url="{% url 'learning_quiz_stats_api' %}"
+                data-daily-goal-url="{% url 'daily_goal_api' %}" data-quiz-sessions-url="{% url 'quiz_sessions_api' %}"
+                data-mark-url="{% url 'mark_sign_learned' %}">
+
+                <!-- DAILY LEARNING GOAL -->
+                <div class="panel daily-goal-panel" id="dailyGoalCard">
+                    <div class="panel-header" style="margin-bottom:10px;">
+                        <div>
+                            <h3>🎯 Daily Learning Goal</h3>
+                            <p id="dailyGoalSubtitle">Set a daily sign target and track today's progress.</p>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <label for="dailyGoalInput" style="font-size:12.5px;font-weight:600;">Target:</label>
+                            <input type="number" id="dailyGoalInput" min="1" max="100" value="5"
+                                style="width:64px;padding:6px 8px;border-radius:8px;border:1px solid #D9D0F2;">
+                            <button type="button" id="dailyGoalSaveBtn" class="btn btn-primary">Save Goal</button>
+                        </div>
+                    </div>
+                    <div
+                        style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;">
+                        <span>Learned Today: <strong id="dailyGoalCount">0/5 (0%)</strong></span>
+                        <span>Remaining: <strong id="dailyGoalRemaining">5</strong></span>
+                    </div>
+                    <div class="isl-confidence-track" style="height:10px;">
+                        <div id="dailyGoalProgressBar" class="isl-confidence-fill" style="width:0%;"></div>
+                    </div>
+                    <div id="dailyGoalCongrats"
+                        style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#DCFCE7;color:#166534;font-weight:700;font-size:13px;">
+                        🎉 Congratulations! You achieved your daily learning goal.
+                    </div>
+                </div>
+
+                <!-- SECTION 1: LEARNING OVERVIEW -->
+                <div class="panel learning-overview-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>📚 ISL Learning &amp; Practice</h2>
+                            <p>Track your Indian Sign Language vocabulary mastery, browse all signs, and practice with
+                                video quizzes.</p>
+                        </div>
+                        <span class="live-badge" id="learningBadge">● Active</span>
+                    </div>
+
+                    <div class="learning-stats-grid">
+                        <div class="learning-stat-box">
+                            <span class="learning-stat-label">Total Signs</span>
+                            <strong id="learningTotalSigns">{{ total_signs_count }}</strong>
+                        </div>
+                        <div class="learning-stat-box">
+                            <span class="learning-stat-label">Signs Learned</span>
+                            <strong id="learningSignsCount">{{ signs_learned }}</strong>
+                        </div>
+                        <div class="learning-stat-box">
+                            <span class="learning-stat-label">Remaining Signs</span>
+                            <strong id="learningRemainingSigns">{{ remaining_signs }}</strong>
+                        </div>
+                        <div class="learning-stat-box learning-progress-box">
+                            <div class="progress-header">
+                                <span class="learning-stat-label">Your Learning Progress</span>
+                                <span class="learning-progress-pct-pill" id="learningSectionProgressLabel">{{
+                                    signs_learned }} / {{ total_signs_count }} ({{ learning_progress_pct }}%)</span>
+                            </div>
+                            <div class="progress-track learning-progress-track">
+                                <div class="progress-fill" id="learningSectionProgressBar"
+                                    data-progress="{{ learning_progress_pct }}"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: BROWSE ISL SIGNS -->
+                <div class="panel" style="margin-top:20px;">
+                    <div class="panel-header">
+                        <div>
+                            <h2>🔍 Browse ISL Signs</h2>
+                            <p>Search any sign or filter by A–Z alphabet category.</p>
+                        </div>
+                        <span class="learning-count-pill" id="browseSignsResultCount">Loading...</span>
+                    </div>
+
+                    <div class="learning-browse-controls">
+                        <div class="learning-search-wrap">
+                            <span class="learning-search-icon" aria-hidden="true">🔍</span>
+                            <input type="search" id="learningSearchInput" class="search-box learning-search-input"
+                                placeholder="Search ISL signs... (e.g., Apple, Hello, Book, Water, Zebra)">
+                        </div>
+                    </div>
+
+                    <div class="alphabet-filter-bar" id="alphabetFilterBar" role="group"
+                        aria-label="Filter signs by letter">
+                        <button type="button" class="alpha-btn active" data-letter="ALL">All</button>
+                        {% for letter in alphabet_letters %}
+                        <button type="button" class="alpha-btn" data-letter="{{ letter }}">{{ letter }}</button>
+                        {% endfor %}
+                    </div>
+
+                    <div id="browseSignsGrid" class="learning-cards-grid">
+                        <div class="empty-state">Loading ISL signs...</div>
+                    </div>
+
+                    <div class="learning-pagination" id="learningPagination">
+                        <button type="button" class="btn" id="browsePrevBtn" disabled>← Previous</button>
+                        <span id="browsePageInfo">Page 1 of 1</span>
+                        <button type="button" class="btn" id="browseNextBtn" disabled>Next →</button>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: PRACTICE (MULTIPLE-CHOICE VIDEO QUIZ) -->
+                <div class="panel learning-practice-panel" style="margin-top:20px;">
+                    <div class="panel-header">
+                        <div>
+                            <h2>🎯 Practice: Video Quiz</h2>
+                            <p>Watch the ISL sign video and select the matching sign below.</p>
+                        </div>
+                        <button type="button" class="btn" id="quizNewQuestionBtn">↻ New Question</button>
+                    </div>
+
+                    <div class="quiz-score-grid" id="quizScorePanel">
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Total Attempted</span>
+                            <strong id="quizTotalAttempted">{{ quiz_stats.total_attempted }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Correct Answers</span>
+                            <strong id="quizCorrectAnswers" class="quiz-score-correct">{{ quiz_stats.correct_answers
+                                }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Wrong Answers</span>
+                            <strong id="quizWrongAnswers" class="quiz-score-wrong">{{ quiz_stats.wrong_answers
+                                }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Accuracy</span>
+                            <strong id="quizAccuracy">{{ quiz_stats.accuracy }}%</strong>
+                        </div>
+                    </div>
+
+                    <div class="quiz-mode-switcher" role="group" aria-label="Quiz Mode">
+                        <button type="button" id="quizModeSignBtn" class="quiz-mode-btn active">Sign Recognition
+                            Quiz</button>
+                        <button type="button" id="quizModeMeaningBtn" class="quiz-mode-btn">Meaning Challenge
+                            Quiz</button>
+                    </div>
+
+                    <div class="quiz-layout">
+                        <div class="quiz-video-box practice-quiz-section" id="quizVideoBox">
+                            <div class="quiz-video-mask">
+                                <video id="quizVideoPlayer" controls autoplay muted playsinline
+                                    class="quiz-video-player">
+                                </video>
+                                <div class="quiz-label-cover" aria-hidden="true"></div>
+                            </div>
+                            <div class="quiz-video-actions">
+                                <button type="button" class="btn" id="quizReplayBtn">↻ Replay Video</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question-box">
+                            <h3 class="quiz-prompt" id="quizPromptHeading">Which English word matches the sign shown in
+                                the video?</h3>
+                            <div id="timedQuizBar"
+                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:10px 12px;background:#F7F4FF;border:1px solid #E3DCF7;border-radius:12px;">
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <label for="timedQuizDuration"
+                                        style="font-size:12.5px;font-weight:600;">Duration:</label>
+                                    <select id="timedQuizDuration"
+                                        style="padding:6px 10px;border-radius:8px;border:1px solid #D9D0F2;">
+                                        <option value="60">1 Minute</option>
+                                        <option value="120" selected>2 Minutes</option>
+                                        <option value="180">3 Minutes</option>
+                                        <option value="300">5 Minutes</option>
+                                    </select>
+                                    <button type="button" id="startTimedQuizBtn" class="btn btn-primary">⏱️ Start Timed
+                                        Quiz</button>
+                                    <button type="button" id="finishTimedQuizBtn" class="btn"
+                                        style="display:none;">Finish Quiz</button>
+                                </div>
+                                <div id="timedQuizCountdown" style="font-weight:700;font-size:13.5px;color:#5F3FD9;">⏱️
+                                    Time Remaining: 02:00</div>
+                            </div>
+                            <div id="quizOptionsGrid" class="quiz-options-grid"></div>
+                            <div id="nextQuestionBox" class="next-question-wrap quiz-action-bar" style="display:none;">
+                                <button id="quizActionReplayBtn" type="button" class="btn-try-again">↻ Replay
+                                    Video</button>
+                                <button id="tryAgainBtn" type="button" class="btn-try-again">↻ Try Again</button>
+                                <button id="nextQuestionBtn" type="button" class="btn-next-question">Next Question
+                                    →</button>
+                            </div>
+                            <div id="quizSummaryPanel" class="panel" style="display:none;margin-top:14px;padding:16px;">
+                                <h4 style="margin:0 0 6px;">🏆 Quiz Result Summary</h4>
+                                <p id="quizSummaryCongrats"
+                                    style="margin:0 0 12px;color:#166534;font-weight:600;font-size:13px;"></p>
+                                <div
+                                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px;font-size:13px;">
+                                    <div>Score: <strong id="sumScore">0/0</strong></div>
+                                    <div>Correct: <strong id="sumCorrect">0</strong></div>
+                                    <div>Wrong: <strong id="sumWrong">0</strong></div>
+                                    <div>Accuracy: <strong id="sumAccuracy">0%</strong></div>
+                                    <div>Time Taken: <strong id="sumTime">00:00</strong></div>
+                                </div>
+                                <div id="quizWrongReviewList" style="display:none;margin-bottom:12px;font-size:12.5px;">
+                                </div>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    <button type="button" id="retryTimedQuizBtn" class="btn btn-primary">↻ Retry
+                                        Quiz</button>
+                                    <button type="button" id="reviewWrongAnswersBtn" class="btn">Review Wrong
+                                        Answers</button>
+                                    <button type="button" id="backToLearningBtn" class="btn">Back to Learning</button>
+                                </div>
+                            </div>
+                            <div id="quizHistoryPanel"
+                                style="margin-top:14px;padding:12px;background:#FAF8FF;border:1px solid #E5DFF6;border-radius:12px;">
+                                <h4 style="margin:0 0 8px;font-size:14px;">📜 Quiz Completion History</h4>
+                                <div id="quizHistoryList" style="font-size:12.5px;color:var(--text-secondary);">No
+                                    completed timed quiz sessions yet.</div>
+                            </div>
+                            <div id="quizFeedback" class="quiz-feedback" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: COMPLETED SIGNS -->
+                <div class="panel" style="margin-top:20px;">
+                    <div class="panel-header">
+                        <div>
+                            <h2>✅ MY COMPLETED SIGNS</h2>
+                            <p>Click any completed sign or Review to rewatch its video anytime.</p>
+                        </div>
+                        <span class="learning-count-pill" id="completedSignsBadge">{{ signs_learned }} completed</span>
+                    </div>
+
+                    <div id="learnedSignsList" class="completed-signs-grid">
+                        {% for lp in learned_signs %}
+                        <div class="completed-sign-item" data-sign-id="{{ lp.sign.id }}" data-word="{{ lp.sign.word }}"
+                            data-meaning="{{ lp.sign.meaning|default:'' }}"
+                            data-video-url="{% if lp.sign.video %}{{ lp.sign.video.url }}{% endif %}"
+                            data-image-url="{% if lp.sign.image %}{{ lp.sign.image.url }}{% endif %}">
+                            <button type="button" class="isl-chip isl-chip-btn completed-sign-open">
+                                ✓ {{ lp.sign.word }}
+                            </button>
+                            <button type="button" class="btn btn-sm completed-review-btn">▶ Review</button>
+                        </div>
+                        {% empty %}
+                        <div class="empty-state">
+                            No signs marked as learned yet. Click <strong>Learn Now</strong> on any sign above to get
+                            started!
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- SECTION 3: LEARN A SIGN MODAL -->
+                <div id="learnSignModal" class="learn-modal-backdrop" style="display:none;" role="dialog"
+                    aria-modal="true" aria-labelledby="learnModalTitle">
+                    <div class="learn-modal-card">
+                        <div class="learn-modal-header">
+                            <div>
+                                <small class="learn-modal-kicker">ISL SIGN LESSON</small>
+                                <h2 id="learnModalTitle">Learning Sign: —</h2>
+                            </div>
+                            <button type="button" class="btn" id="learnModalCloseBtn" aria-label="Close">✕</button>
+                        </div>
+
+                        <p id="learnModalMeaning" class="learn-modal-meaning"></p>
+
+                        <div class="learn-modal-stage">
+                            <video id="learnModalVideo" controls autoplay muted playsinline
+                                style="display:none; width:100%; max-height:340px; border-radius:12px; background:#0F0B1E;">
+                            </video>
+                            <img id="learnModalImage" alt="Sign preview"
+                                style="display:none; width:100%; max-height:340px; object-fit:contain; border-radius:12px;">
+                            <div id="learnModalFallback"
+                                style="display:none; padding:40px; text-align:center; color:var(--text-muted);">
+                                No video available for this sign.
+                            </div>
+                        </div>
+
+                        <div class="learn-modal-actions">
+                            <button type="button" class="btn" id="learnModalReplayBtn">↻ Replay Video</button>
+                            <select id="learnModalSpeed" aria-label="Video playback speed"
+                                style="padding:7px 10px;border-radius:8px;border:1px solid #D9D0F2;font-size:12.5px;">
+                                <option value="0.5">0.5x – Very slow</option>
+                                <option value="0.75">0.75x – Slow</option>
+                                <option value="1" selected>1x – Normal</option>
+                                <option value="1.5">1.5x – Faster</option>
+                            </select>
+                            <button type="button" class="btn btn-primary" id="learnModalMarkBtn">✓ Mark as
+                                Learned</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- EMERGENCY -->
+            <section id="emergency" class="app-section">
+
+                <div class="simple-card">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>🚨 Emergency Communication</h2>
+                            <p>Choose an appropriate phrase or enter a custom message to communicate an urgent need.</p>
+                        </div>
+                    </div>
+
+                    <!-- F. Quick Emergency Actions -->
+                    <div class="emergency-quick-bar">
+                        <span class="emergency-quick-label">Quick Actions:</span>
+                        <button type="button" class="emergency-quick-chip emergency-phrase"
+                            data-phrase="I need help.">🆘 I need help</button>
+                        <button type="button" class="emergency-quick-chip emergency-phrase"
+                            data-phrase="Please call an ambulance.">🚑 Call an ambulance</button>
+                        <button type="button" class="emergency-quick-chip emergency-phrase"
+                            data-phrase="I need a doctor.">🩺 I need a doctor</button>
+                        <button type="button" class="emergency-quick-chip emergency-phrase"
+                            data-phrase="Please contact my family.">☎️ Contact my family</button>
+                    </div>
+
+                    <!-- E. Selected Emergency Message -->
+                    <div class="sign-info emergency-selected-card">
+                        <small>SELECTED EMERGENCY MESSAGE</small>
+                        <h3 id="emergencyPhraseOutput">Choose a phrase below or enter a custom message.</h3>
+                        <div class="emergency-selected-actions">
+                            <button type="button" id="speakEmergencyButton" class="btn btn-primary">
+                                🔊 Speak Phrase
+                            </button>
+                            <button type="button" id="emergencyFullscreenBtn" class="btn">
+                                ⛶ Full-Screen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- D. Custom Emergency Message -->
+                    <div class="emergency-custom-box">
+                        <label for="customEmergencyInput" class="field-label">Custom Emergency Message</label>
+                        <div class="emergency-custom-row">
+                            <input type="text" id="customEmergencyInput" class="search-box"
+                                placeholder="Type your own urgent message (e.g., I am allergic to penicillin)...">
+                            <button type="button" id="useCustomEmergencyBtn" class="btn btn-primary">Use
+                                Message</button>
+                        </div>
+                    </div>
+
+                    <!-- C. Emergency Phrase Search & A. Emergency Categories -->
+                    <div class="emergency-filter-toolbar">
+                        <div class="emergency-search-row">
+                            <input type="search" id="emergencySearchInput" class="search-box"
+                                placeholder="Search emergency phrases (e.g., doctor, ambulance, family, help)...">
+                            <button type="button" id="emergencyClearSearchBtn" class="btn">✕ Clear</button>
+                        </div>
+
+                        <div class="emergency-category-bar" id="emergencyCategoryBar" role="group"
+                            aria-label="Emergency categories">
+                            <button type="button" class="alpha-btn active" data-category="all">All</button>
+                            <button type="button" class="alpha-btn" data-category="general">General Help</button>
+                            <button type="button" class="alpha-btn" data-category="medical">Medical Emergency</button>
+                            <button type="button" class="alpha-btn" data-category="safety">Personal Safety</button>
+                            <button type="button" class="alpha-btn" data-category="family">Family Assistance</button>
+                        </div>
+                    </div>
+
+                    <!-- B. Emergency Phrase Cards -->
+                    <div class="quick-actions" id="emergencyPhrasesGrid">
+
+                        <button class="action-card emergency-phrase" type="button" data-category="general"
+                            data-phrase="I need help.">
+                            <span class="action-icon">🆘</span>
+                            <strong>I need help</strong>
+                            <span class="emergency-severity-badge severity-general">General</span>
+                            <span>Request immediate general assistance.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="general"
+                            data-phrase="I am lost, please help me find my way.">
+                            <span class="action-icon">🧭</span>
+                            <strong>I am lost</strong>
+                            <span>Ask for directions or guidance.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="medical"
+                            data-phrase="Please call an ambulance.">
+                            <span class="action-icon">🚑</span>
+                            <strong>Call an ambulance</strong>
+                            <span class="emergency-severity-badge severity-critical">Critical</span>
+                            <span>Request emergency medical transport.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="medical"
+                            data-phrase="I need a doctor.">
+                            <span class="action-icon">🩺</span>
+                            <strong>I need a doctor</strong>
+                            <span class="emergency-severity-badge severity-urgent">Urgent</span>
+                            <span>Communicate an urgent medical need.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="medical"
+                            data-phrase="I have a medical emergency. Please help.">
+                            <span class="action-icon">🏥</span>
+                            <strong>Medical emergency</strong>
+                            <span>Alert others to a health crisis.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="safety"
+                            data-phrase="Please call the police.">
+                            <span class="action-icon">🚓</span>
+                            <strong>Call the police</strong>
+                            <span class="emergency-severity-badge severity-critical">Critical</span>
+                            <span>Request law enforcement assistance.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="safety"
+                            data-phrase="I feel unsafe. Please stay with me.">
+                            <span class="action-icon">🛡️</span>
+                            <strong>I feel unsafe</strong>
+                            <span>Ask someone nearby for support.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="family"
+                            data-phrase="Please contact my family.">
+                            <span class="action-icon">☎️</span>
+                            <strong>Contact my family</strong>
+                            <span class="emergency-severity-badge severity-important">Important</span>
+                            <span>Request family contact immediately.</span>
+                        </button>
+
+                        <button class="action-card emergency-phrase" type="button" data-category="family"
+                            data-phrase="Please call my emergency contact number.">
+                            <span class="action-icon">📱</span>
+                            <strong>Call emergency contact</strong>
+                            <span>Ask someone to dial your contact.</span>
+                        </button>
+
+                    </div>
+
+                    <div id="emergencyNoResults" class="empty-state" style="display:none;">
+                        No matching emergency phrases found. Try another keyword or click <strong>Clear</strong>.
+                    </div>
+
+                    <p style="margin-top:16px;font-size:12px;color:var(--text-muted);">
+                        These buttons display and speak phrases. They do not automatically contact emergency services.
+                    </p>
+
+                </div>
+
+                <!-- G. Full-Screen Emergency Mode -->
+                <div id="emergencyFullscreenModal" class="emergency-fullscreen-backdrop" style="display:none;"
+                    role="dialog" aria-modal="true" aria-label="Full-Screen Emergency Message">
+                    <div class="emergency-fullscreen-card">
+                        <span class="emergency-fs-badge">🚨 EMERGENCY MESSAGE</span>
+                        <h1 id="emergencyFullscreenText">I need help.</h1>
+                        <div class="emergency-fs-actions">
+                            <button type="button" id="emergencyFsSpeakBtn" class="btn btn-primary">🔊 Speak
+                                Phrase</button>
+                            <button type="button" id="emergencyFsExitBtn" class="btn">✕ Exit Full-Screen</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- UPDATED CONVERSION HISTORY -->
+            <section id="history" class="app-section" data-history-url="{% url 'history_list' %}">
+
+                <div class="simple-card">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>◷ Conversion History</h2>
+
+                            <p>
+                                Your authenticated speech, text, and ISL sign conversions.
+                            </p>
+                        </div>
+
+                        <span class="history-count" id="historyBadgeCount">
+                            {{ speech_conversions }} Conversions
+                        </span>
+
+                    </div>
+
+                    <div class="history-summary-grid">
+                        <div class="history-summary-card">
+                            <span class="history-summary-label">📊 Total Conversions</span>
+                            <strong class="history-summary-value" id="historyTotalCount">{{ speech_conversions
+                                }}</strong>
+                        </div>
+                        <div class="history-summary-card">
+                            <span class="history-summary-label">🤟 ISL → Text</span>
+                            <strong class="history-summary-value" id="historyIslToTextCount">0</strong>
+                        </div>
+                        <div class="history-summary-card">
+                            <span class="history-summary-label">🕒 Today</span>
+                            <strong class="history-summary-value" id="historyTodayCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="history-toolbar">
+                        <div class="history-filter-pills" id="historyFilterPills" role="group"
+                            aria-label="Filter history by mode">
+                            <button type="button" class="history-pill-btn active" data-history-filter="all">All</button>
+                            <button type="button" class="history-pill-btn" data-history-filter="speech">Speech →
+                                ISL</button>
+                            <button type="button" class="history-pill-btn" data-history-filter="camera">Camera</button>
+                            <button type="button" class="history-pill-btn" data-history-filter="video">Video</button>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <input type="search" id="historySearchInput" class="search-box"
+                                placeholder="Search conversions..." style="min-width:200px;">
+                            <button type="button" id="historyExportCsvBtn" class="btn">⬇ Export CSV</button>
+                        </div>
+                    </div>
+
+                    <div id="historyTimelineFeed" class="history-timeline-feed"></div>
+                    <div id="historyPagination" class="history-pagination"></div>
+
+                    <div class="history-table-wrapper" id="historyTableWrapper" style="display:none;">
+
+                        <table class="history-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Recognized Speech / Source</th>
+                                    <th>Language</th>
+                                    <th>Conversion Result</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="historyTableBody">
+
+                                {% for item in conversion_history %}
+
+                                <tr data-history-id="{{ item.id }}">
+
+                                    <td>{{ forloop.counter }}</td>
+
+                                    <td>
+                                        {{ item.created_at|date:"d M Y, h:i A" }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.recognized_speech }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.language }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.converted_result|default:"Not recorded" }}
+                                    </td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-danger delete-history-btn"
+                                            style="padding:6px 10px;font-size:11px;"
+                                            data-delete-url="{% url 'delete_history_item' item.id %}">
+                                            Delete
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state" id="historyEmptyState" {% if conversion_history %}style="display:none;" {%
+                        endif %}>
+                        No conversion history available yet.
+                        Start speaking or use ISL to Text to save your first conversion.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FAVORITES -->
+            <section id="favorites" class="app-section" data-remove-url="{% url 'remove_favorite' %}"
+                data-toggle-url="{% url 'toggle_favorite' %}">
+
+                <div class="simple-card">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>★ Favorite Signs</h2>
+                            <p>Signs you bookmarked while logged in as <strong>{{ request.user.username }}</strong>.</p>
+                        </div>
+                        <span class="learning-count-pill">
+                            Total Favorites: <strong id="favoritesSectionCount">{{ favorites }}</strong>
+                        </span>
+                    </div>
+
+                    <!-- Favorite Statistics -->
+                    <div class="favorites-stats-grid" aria-label="Favorite statistics">
+                        <div class="favorites-stat-card">
+                            <span class="favorites-stat-label">Total Favorites</span>
+                            <strong id="favStatTotal">{{ favorites }}</strong>
+                        </div>
+                        <div class="favorites-stat-card">
+                            <span class="favorites-stat-label">Categories Covered</span>
+                            <strong id="favStatCategories">{{ favorites_categories_count }}</strong>
+                        </div>
+                        <div class="favorites-stat-card">
+                            <span class="favorites-stat-label">Recently Added</span>
+                            <strong id="favStatRecent">{{ favorites_recent_word }}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Search & Sort Controls -->
+                    <div class="favorites-controls-row">
+                        <div class="favorites-search-row">
+                            <input type="search" id="favoritesSearchInput" class="search-box"
+                                aria-label="Search your favorite signs" placeholder="Search your favorite signs...">
+                            <button type="button" id="favoritesClearSearchBtn" class="btn">Clear Search</button>
+                        </div>
+
+                        <div class="favorites-sort-wrap">
+                            <label for="favoritesSortSelect" class="field-label" style="margin:0;">Sort:</label>
+                            <select id="favoritesSortSelect" class="language-select favorites-sort-select"
+                                aria-label="Sort favorite signs">
+                                <option value="recent" selected>Recently Added</option>
+                                <option value="oldest">Oldest Added</option>
+                                <option value="az">Alphabetical (A–Z)</option>
+                                <option value="za">Reverse Alphabetical (Z–A)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filter Favorites by Category -->
+                    <div class="alphabet-filter-bar" id="favoritesCategoryBar" role="group"
+                        aria-label="Filter favorites by category">
+                        <button type="button" class="alpha-btn active" data-category="ALL">All</button>
+                        {% for letter in alphabet_letters %}
+                        <button type="button" class="alpha-btn" data-category="{{ letter }}">{{ letter }}</button>
+                        {% endfor %}
+                    </div>
+
+                    <div id="favoritesStatusBanner" class="favorites-status-banner" role="status" aria-live="polite"
+                        style="display:none;"></div>
+
+                    <div id="favoriteSignsList" class="favorites-cards-grid">
+                        {% for fav in favorite_signs %}
+                        <div class="favorite-sign-card" data-favorite-id="{{ fav.id }}" data-sign-id="{{ fav.sign.id }}"
+                            data-word="{{ fav.sign.word }}"
+                            data-category="{{ fav.sign.category.name|default:fav.sign.word|slice:':1'|upper }}"
+                            data-created-ts="{{ fav.created_at|date:'U' }}"
+                            data-created-label="{{ fav.created_at|date:'d F Y' }}"
+                            data-meaning="{{ fav.sign.meaning|default:'' }}"
+                            data-video-url="{% if fav.sign.video %}{{ fav.sign.video.url }}{% endif %}"
+                            data-image-url="{% if fav.sign.image %}{{ fav.sign.image.url }}{% endif %}">
+                            <div class="favorite-card-media">
+                                {% if fav.sign.video %}
+                                <video src="{{ fav.sign.video.url }}" preload="metadata" muted playsinline></video>
+                                <span class="favorite-play-badge" aria-hidden="true">▶</span>
+                                {% elif fav.sign.image %}
+                                <img src="{{ fav.sign.image.url }}" alt="{{ fav.sign.word }}">
+                                {% else %}
+                                <span class="favorite-media-fallback">Video unavailable</span>
+                                {% endif %}
+                            </div>
+                            <div class="favorite-card-body">
+                                <h3 class="favorite-card-title">{{ fav.sign.word }}</h3>
+                                <p class="favorite-card-meaning">{{ fav.sign.meaning|default:"Indian Sign Language sign." }}</p>
+                                <span class="favorite-added-date">Added on: {{ fav.created_at|date:"d F Y" }}</span>
+                                <div class="favorite-card-actions">
+                                    <button type="button" class="btn btn-primary btn-sm favorite-view-btn"
+                                        aria-label="View sign {{ fav.sign.word }}">▶ View Sign</button>
+                                    <button type="button" class="btn btn-danger btn-sm favorite-remove-btn"
+                                        aria-label="Remove {{ fav.sign.word }} from favorites">Remove Favorite</button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div id="favoritesNoResults" class="empty-state" role="status" style="display:none;">
+                        No matching favorite signs found.
+                    </div>
+
+                    <div class="learning-pagination" id="favoritesPagination" style="display:none;">
+                        <button type="button" class="btn" id="favPrevPageBtn" disabled>← Previous</button>
+                        <span id="favPageInfo">Page 1 of 1</span>
+                        <button type="button" class="btn" id="favNextPageBtn" disabled>Next →</button>
+                    </div>
+
+                    <div id="favoritesEmptyState" class="favorites-empty-card" {% if favorites> 0
+                        %}style="display:none;"{% endif %}>
+                        <div class="favorites-empty-icon" aria-hidden="true">★</div>
+                        <h3>You haven't saved any favorite signs yet.</h3>
+                        <p>Explore the ISL Learning section and save your favourite signs for quick access.</p>
+                        <button type="button" class="btn btn-primary" data-section="learning">Browse ISL Signs</button>
+                    </div>
+
+                </div>
+
+                <!-- View Favorite Sign Popup -->
+                <div id="favoriteViewModal" class="learn-modal-backdrop" style="display:none;" role="dialog"
+                    aria-modal="true" aria-labelledby="favModalTitle">
+                    <div class="learn-modal-card">
+                        <div class="learn-modal-header">
+                            <div>
+                                <small class="learn-modal-kicker">FAVORITE ISL SIGN</small>
+                                <h2 id="favModalTitle">—</h2>
+                            </div>
+                            <button type="button" class="btn" id="favModalCloseTopBtn" aria-label="Close">✕</button>
+                        </div>
+
+                        <p id="favModalMeaning" class="learn-modal-meaning"></p>
+
+                        <div class="learn-modal-stage">
+                            <video id="favModalVideo" controls autoplay muted playsinline
+                                style="display:none; width:100%; max-height:340px; border-radius:12px; background:#0F0B1E;">
+                            </video>
+                            <img id="favModalImage" alt="Favorite sign preview"
+                                style="display:none; width:100%; max-height:340px; object-fit:contain; border-radius:12px;">
+                            <div id="favModalFallback"
+                                style="display:none; padding:40px; text-align:center; color:var(--text-muted);">
+                                Sign demonstration video is currently unavailable for this sign.
+                            </div>
+                        </div>
+
+                        <div class="learn-modal-actions">
+                            <button type="button" class="btn" id="favModalReplayBtn">↻ Replay Video</button>
+                            <button type="button" class="btn btn-primary" id="favModalCloseBtn">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remove Favorite Confirmation Modal -->
+                <div id="favoriteRemoveModal" class="learn-modal-backdrop" style="display:none;" role="dialog"
+                    aria-modal="true" aria-labelledby="favRemoveTitle">
+                    <div class="learn-modal-card" style="max-width:440px;">
+                        <div class="learn-modal-header">
+                            <div>
+                                <small class="learn-modal-kicker">CONFIRM REMOVAL</small>
+                                <h2 id="favRemoveTitle">Remove Favorite</h2>
+                            </div>
+                        </div>
+                        <p class="learn-modal-meaning" id="favRemovePrompt">
+                            Are you sure you want to remove this sign from your favorites?
+                        </p>
+                        <div class="learn-modal-actions">
+                            <button type="button" class="btn" id="favRemoveCancelBtn">Cancel</button>
+                            <button type="button" class="btn btn-danger" id="favRemoveConfirmBtn">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+            <section id="profile" class="app-section" data-profile-update-url="{% url 'update_profile_api' %}"
+                data-avatar-url="{% url 'update_profile_avatar_api' %}"
+                data-password-url="{% url 'change_password_api' %}">
+
+                <div class="profile-card">
+
+                    <div class="profile-top-row">
+                        <div class="profile-avatar-wrap">
+                            <img id="profileAvatarImg" src="{{ profile_avatar_url }}"
+                                alt="{{ request.user.username }} avatar" class="profile-avatar-lg" {% if not profile_avatar_url %}style="display:none;" {% endif %}>
+                            <div id="profileAvatarFallback" class="profile-avatar-fallback" {% if profile_avatar_url %}style="display:none;" {% endif %}>
+                                {{ request.user.username|first|upper }}
+                            </div>
+                        </div>
+
+                        <div class="profile-identity">
+                            <h2 id="profileDisplayUsername">{{ request.user.username }}</h2>
+                            <p id="profileDisplayEmail">{{ request.user.email|default:"Not provided" }}</p>
+                            <div class="profile-avatar-controls">
+                                <input type="file" id="profileAvatarInput" accept="image/*" style="display:none;">
+                                <button type="button" id="profileAvatarUploadBtn" class="btn btn-sm">📷 Upload / Change
+                                    Photo</button>
+                                <button type="button" id="profileAvatarRemoveBtn" class="btn btn-sm btn-danger" {% if not profile_avatar_url %}style="display:none;" {% endif %}>✕ Remove Photo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profileStatusBanner" class="favorites-status-banner" role="status" aria-live="polite"
+                        style="display:none;"></div>
+
+                    <!-- Profile Information -->
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <small>USERNAME</small>
+                            <strong id="profileInfoUsername">{{ request.user.username }}</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <small>EMAIL ADDRESS</small>
+                            <strong id="profileInfoEmail">{{ request.user.email|default:"Not provided" }}</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <small>ACCOUNT STATUS</small>
+                            <strong class="profile-status-active">{% if request.user.is_active %}Active{% else %}Inactive{% endif %}</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <small>DATE JOINED</small>
+                            <strong>{{ request.user.date_joined|date:"d M Y, h:i A" }}</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <small>LAST LOGIN</small>
+                            <strong>{{ request.user.last_login|date:"d M Y, h:i A"|default:"Current session" }}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Account Activity Statistics -->
+                    <h3 class="profile-subheading">Account Activity</h3>
+                    <div class="profile-activity-grid">
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Total Conversions</span>
+                            <strong id="profileStatConversions">{{ speech_conversions }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Signs Learned</span>
+                            <strong id="profileStatLearned">{{ signs_learned }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Favorite Signs</span>
+                            <strong id="profileStatFavorites">{{ favorites }}</strong>
+                        </div>
+                        <div class="quiz-score-card">
+                            <span class="quiz-score-label">Quiz Attempts</span>
+                            <strong id="profileStatQuiz">{{ quiz_stats.total_attempted }}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Profile Navigation -->
+                    <div class="profile-nav-actions">
+                        <button type="button" id="toggleEditProfileBtn" class="btn btn-primary">✎ Edit Profile</button>
+                        <button type="button" id="toggleChangePasswordBtn" class="btn">🔒 Change Password</button>
+                        <button type="button" class="btn" data-section="favorites">★ View Favorites</button>
+                        <button type="button" class="btn" data-section="history">◷ View History</button>
+                        <button type="button" class="btn" data-section="learning">📚 View Learning Progress</button>
+                        <a href="{% url 'logout' %}" class="btn btn-danger">Logout ↗</a>
+                    </div>
+
+                    <!-- Edit Profile Form -->
+                    <form id="editProfilePanel" class="profile-form-card" style="display:none;">
+                        <h3>Edit Profile</h3>
+                        <div class="profile-form-grid">
+                            <div>
+                                <label for="editUsernameInput" class="field-label">Username</label>
+                                <input type="text" id="editUsernameInput" class="search-box"
+                                    value="{{ request.user.username }}" required>
+                            </div>
+                            <div>
+                                <label for="editEmailInput" class="field-label">Email Address</label>
+                                <input type="email" id="editEmailInput" class="search-box"
+                                    value="{{ request.user.email }}" required>
+                            </div>
+                        </div>
+                        <div class="profile-form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" id="cancelEditProfileBtn" class="btn">Cancel</button>
+                        </div>
+                    </form>
+
+                    <!-- Change Password Form -->
+                    <form id="changePasswordPanel" class="profile-form-card" style="display:none;">
+                        <h3>Change Password</h3>
+                        <div class="profile-form-grid">
+                            <div>
+                                <label for="currentPasswordInput" class="field-label">Current Password</label>
+                                <input type="password" id="currentPasswordInput" class="search-box" required>
+                            </div>
+                            <div>
+                                <label for="newPasswordInput" class="field-label">New Password</label>
+                                <input type="password" id="newPasswordInput" class="search-box" required>
+                            </div>
+                            <div>
+                                <label for="confirmPasswordInput" class="field-label">Confirm New Password</label>
+                                <input type="password" id="confirmPasswordInput" class="search-box" required>
+                            </div>
+                        </div>
+                        <div class="profile-form-actions">
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                            <button type="button" id="cancelChangePasswordBtn" class="btn">Cancel</button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="settings" class="app-section" data-save-url="{% url 'save_user_settings_api' %}"
+                data-reset-url="{% url 'reset_user_settings_api' %}">
+
+                <div class="simple-card">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>⚙ Settings</h2>
+                            <p>Customize speech recognition, ISL video playback, accessibility, and notifications.</p>
+                        </div>
+                    </div>
+
+                    <div id="settingsStatusBanner" class="favorites-status-banner" role="status" aria-live="polite"
+                        style="display:none;"></div>
+
+                    <div class="settings-sections-grid">
+
+                        <!-- 1. Speech Recognition Settings -->
+                        <div class="settings-card">
+                            <h3>🎙 Speech Recognition Settings</h3>
+                            <label for="settingsSpeechLocale" class="field-label">Recognition Language</label>
+                            <select id="settingsSpeechLocale" class="language-select">
+                                <option value="en-IN" {% if user_settings.speech_locale == "en-IN" %}selected{% endif %}>
+                                    English (India)</option>
+                                <option value="en-US" {% if user_settings.speech_locale == "en-US" %}selected{% endif %}>
+                                    English (US)</option>
+                                <option value="en-GB" {% if user_settings.speech_locale == "en-GB" %}selected{% endif %}>
+                                    English (UK)</option>
+                            </select>
+                            <p class="settings-hint">Changes only the microphone speech-recognition locale; the ISL
+                                dictionary remains English.</p>
+                        </div>
+
+                        <!-- 2. ISL Video Playback Settings -->
+                        <div class="settings-card">
+                            <h3>🎬 ISL Video Playback Settings</h3>
+                            <label class="settings-toggle-row" for="settingsVideoAutoplay">
+                                <span>Video Autoplay</span>
+                                <input type="checkbox" id="settingsVideoAutoplay" {% if user_settings.video_autoplay %}checked{% endif %}>
+                            </label>
+                            <div style="margin-bottom:12px;">
+                                <label for="settingsPlaybackSpeed" class="field-label">Playback Speed</label>
+                                <select id="settingsPlaybackSpeed" class="language-select">
+                                    <option value="0.5" {% if user_settings.playback_speed == 0.5 %}selected{% endif %}>
+                                        0.5x</option>
+                                    <option value="0.75" {% if user_settings.playback_speed == 0.75 %}selected{% endif %}>
+                                        0.75x</option>
+                                    <option value="1.0" {% if user_settings.playback_speed == 1.0 %}selected{% endif %}>1x
+                                        (Default)</option>
+                                    <option value="1.25" {% if user_settings.playback_speed == 1.25 %}selected{% endif %}>
+                                        1.25x</option>
+                                </select>
+                            </div>
+                            <label class="settings-toggle-row" for="settingsVideoLoop">
+                                <span>Loop Video</span>
+                                <input type="checkbox" id="settingsVideoLoop" {% if user_settings.video_loop %}checked{% endif %}>
+                            </label>
+                        </div>
+
+                        <!-- 3. Accessibility Settings -->
+                        <div class="settings-card">
+                            <h3>♿ Accessibility Settings</h3>
+                            <div style="margin-bottom:12px;">
+                                <label for="settingsFontSize" class="field-label">Font Size</label>
+                                <select id="settingsFontSize" class="language-select">
+                                    <option value="small" {% if user_settings.font_size == "small" %}selected{% endif %}>
+                                        Small</option>
+                                    <option value="medium" {% if user_settings.font_size == "medium" %}selected{% endif %}>Medium (Default)</option>
+                                    <option value="large" {% if user_settings.font_size == "large" %}selected{% endif %}>
+                                        Large</option>
+                                </select>
+                            </div>
+                            <label class="settings-toggle-row" for="settingsHighContrast">
+                                <span>High Contrast</span>
+                                <input type="checkbox" id="settingsHighContrast" {% if user_settings.high_contrast %}checked{% endif %}>
+                            </label>
+                            <label class="settings-toggle-row" for="settingsReducedAnimation">
+                                <span>Reduced Animation</span>
+                                <input type="checkbox" id="settingsReducedAnimation" {% if user_settings.reduced_animation %}checked{% endif %}>
+                            </label>
+                        </div>
+
+                        <!-- 4. Notification Settings -->
+                        <div class="settings-card">
+                            <h3>🔔 Notification Settings</h3>
+                            <label class="settings-toggle-row" for="settingsNotifySuccess">
+                                <span>Success Messages</span>
+                                <input type="checkbox" id="settingsNotifySuccess" {% if user_settings.notify_success %}checked{% endif %}>
+                            </label>
+                            <label class="settings-toggle-row" for="settingsNotifyError">
+                                <span>Error Messages</span>
+                                <input type="checkbox" id="settingsNotifyError" {% if user_settings.notify_error %}checked{% endif %}>
+                            </label>
+                            <label class="settings-toggle-row" for="settingsNotifyLearning">
+                                <span>Learning Progress Messages</span>
+                                <input type="checkbox" id="settingsNotifyLearning" {% if user_settings.notify_learning %}checked{% endif %}>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-actions-row">
+                        <button type="button" id="saveSettingsBtn" class="btn btn-primary">💾 Save Settings</button>
+                        <button type="button" id="resetSettingsBtn" class="btn">↺ Reset to Default</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HELP -->
+            <section id="help" class="app-section" data-ticket-url="{% url 'submit_support_ticket_api' %}">
+
+                <!-- 1. Getting Started Guide -->
+                <div class="simple-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2>? Help &amp; Support</h2>
+                            <p>Step-by-step guides, FAQs, troubleshooting, and support for the Speech to ISL platform.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="help-section-title">🚀 Getting Started Guide</h3>
+                    <div class="help-grid-4">
+                        <div class="help-guide-card">
+                            <span class="help-guide-icon">🎙</span>
+                            <h4>Speech to ISL</h4>
+                            <p>Speak in English or enter text to view matching ISLRTC sign videos.</p>
+                            <button type="button" class="btn btn-primary btn-sm help-guide-btn" data-guide="speech">View
+                                Instructions</button>
+                        </div>
+                        <div class="help-guide-card">
+                            <span class="help-guide-icon">📚</span>
+                            <h4>ISL Learning</h4>
+                            <p>Browse A–Z signs, watch lessons, mark learned, and take video quizzes.</p>
+                            <button type="button" class="btn btn-primary btn-sm help-guide-btn"
+                                data-guide="learning">View Instructions</button>
+                        </div>
+                        <div class="help-guide-card">
+                            <span class="help-guide-icon">★</span>
+                            <h4>Favorites</h4>
+                            <p>Bookmark important signs for quick access, search, sort, and review.</p>
+                            <button type="button" class="btn btn-primary btn-sm help-guide-btn"
+                                data-guide="favorites">View Instructions</button>
+                        </div>
+                        <div class="help-guide-card">
+                            <span class="help-guide-icon">◷</span>
+                            <h4>Conversion History</h4>
+                            <p>Review your saved speech-to-sign and ISL-to-text translations anytime.</p>
+                            <button type="button" class="btn btn-primary btn-sm help-guide-btn"
+                                data-guide="history">View Instructions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Frequently Asked Questions -->
+                <div class="simple-card" style="margin-top:20px;">
+                    <h3 class="help-section-title">💬 Frequently Asked Questions</h3>
+                    <div class="favorites-search-row">
+                        <input type="search" id="faqSearchInput" class="search-box" placeholder="Search FAQs..."
+                            aria-label="Search FAQs">
+                        <button type="button" id="faqClearSearchBtn" class="btn">Clear</button>
+                    </div>
+
+                    <div class="alphabet-filter-bar" id="faqCategoryBar" role="group"
+                        aria-label="Filter FAQs by category">
+                        <button type="button" class="alpha-btn active" data-faq-cat="all">All</button>
+                        <button type="button" class="alpha-btn" data-faq-cat="speech">Speech Recognition</button>
+                        <button type="button" class="alpha-btn" data-faq-cat="conversion">ISL Conversion</button>
+                        <button type="button" class="alpha-btn" data-faq-cat="learning">ISL Learning</button>
+                        <button type="button" class="alpha-btn" data-faq-cat="favorites">Favorites &amp;
+                            History</button>
+                        <button type="button" class="alpha-btn" data-faq-cat="account">Account &amp; Settings</button>
+                    </div>
+
+                    <div id="faqAccordionList" class="help-faq-list">
+                        <div class="help-faq-item" data-faq-cat="speech">
+                            <button type="button" class="help-faq-q">How do I start speech recognition?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Open the Dashboard, ensure English is selected, click <strong>Start
+                                    Speaking</strong>, and allow microphone access in your browser.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="speech">
+                            <button type="button" class="help-faq-q">Which browsers support Web Speech API?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Google Chrome and Microsoft Edge on desktop/laptop provide the best
+                                support for Web Speech API microphone recognition.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="conversion">
+                            <button type="button" class="help-faq-q">Why is a sign not displayed for a word?
+                                <span>+</span></button>
+                            <div class="help-faq-a">The requested word may not have a mapped sign video in the ISLRTC
+                                dictionary yet, or it may be a stopword filtered during NLP processing.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="conversion">
+                            <button type="button" class="help-faq-q">How does ISL to Text work? <span>+</span></button>
+                            <div class="help-faq-a">Open <strong>ISL to Text</strong> to recognize gestures via live
+                                webcam (MediaPipe + LSTM) or upload/drag an ISL sign video file.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="learning">
+                            <button type="button" class="help-faq-q">How is my learning progress calculated?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Your progress bar tracks every sign you mark as
+                                <strong>Learned</strong> against the total number of signs in the ISL dictionary, saved
+                                per account.
+                            </div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="learning">
+                            <button type="button" class="help-faq-q">Are my Practice Quiz scores saved?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Yes. Every quiz question attempt is validated on the server and
+                                saved to your account so your score and accuracy persist across sessions.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="favorites">
+                            <button type="button" class="help-faq-q">How do I save or remove Favorite signs?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Click <strong>★ Favorite</strong> on the Dashboard or the
+                                <strong>☆</strong> icon on any ISL Learning card. You can remove them anytime from the
+                                <strong>Favorites</strong> tab.
+                            </div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="favorites">
+                            <button type="button" class="help-faq-q">Can other users see my Conversion History or
+                                Favorites? <span>+</span></button>
+                            <div class="help-faq-a">No. All conversions, favorites, learning progress, and quiz attempts
+                                are strictly isolated to your logged-in user account.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="account">
+                            <button type="button" class="help-faq-q">How do I change my password or profile picture?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Open the <strong>Profile</strong> tab from the sidebar to
+                                upload/remove your photo, edit your username or email, or change your password.</div>
+                        </div>
+                        <div class="help-faq-item" data-faq-cat="account">
+                            <button type="button" class="help-faq-q">How do I change video playback speed or font size?
+                                <span>+</span></button>
+                            <div class="help-faq-a">Open the <strong>Settings</strong> tab to customize speech locale,
+                                video autoplay/speed/loop, font size, high contrast, reduced animation, and
+                                notifications.</div>
+                        </div>
+                    </div>
+
+                    <div id="faqNoResults" class="empty-state" style="display:none;">
+                        No matching question found.
+                    </div>
+                </div>
+
+                <!-- 3. Troubleshooting Guide -->
+                <div class="simple-card" style="margin-top:20px;">
+                    <h3 class="help-section-title">🛠 Troubleshooting Guide</h3>
+                    <div class="help-trouble-list">
+                        <div class="help-trouble-row">
+                            <div><strong>Microphone is not working</strong><span>Browser permission or hardware input
+                                    issue</span></div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="mic">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Speech is not recognized</strong><span>No transcript appears after
+                                    speaking</span></div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="no_speech">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Incorrect speech recognition</strong><span>Words are transcribed
+                                    inaccurately</span></div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="wrong_speech">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Sign is not displayed</strong><span>Word does not show a sign video</span>
+                            </div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="no_sign">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Video is not playing</strong><span>Sign video player stays blank or
+                                    stalled</span></div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="no_video">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Login is unsuccessful</strong><span>Unable to sign in to your account</span>
+                            </div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="login">Troubleshoot</button>
+                        </div>
+                        <div class="help-trouble-row">
+                            <div><strong>Learning progress is not updating</strong><span>Learned count or progress bar
+                                    unchanged</span></div>
+                            <button type="button" class="btn btn-sm help-trouble-btn"
+                                data-trouble="learning">Troubleshoot</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Contact & Support Form -->
+                <div class="simple-card" style="margin-top:20px;">
+                    <h3 class="help-section-title">📩 Contact &amp; Support Form</h3>
+                    <p>Submit a support ticket and our team will review your issue.</p>
+                    <div id="supportTicketBanner" class="favorites-status-banner" role="status" aria-live="polite"
+                        style="display:none;"></div>
+                    <form id="supportTicketForm" class="profile-form-card" style="margin-top:10px;">
+                        <div class="profile-form-grid">
+                            <div>
+                                <label for="ticketNameInput" class="field-label">Name</label>
+                                <input type="text" id="ticketNameInput" class="search-box"
+                                    value="{{ request.user.username }}" required>
+                            </div>
+                            <div>
+                                <label for="ticketEmailInput" class="field-label">Email</label>
+                                <input type="email" id="ticketEmailInput" class="search-box"
+                                    value="{{ request.user.email }}" required>
+                            </div>
+                            <div>
+                                <label for="ticketCategorySelect" class="field-label">Issue Category</label>
+                                <select id="ticketCategorySelect" class="language-select"
+                                    style="width:100%;max-width:100%;">
+                                    <option value="Speech Recognition Problem">Speech Recognition Problem</option>
+                                    <option value="ISL Video Problem">ISL Video Problem</option>
+                                    <option value="Learning Module Problem">Learning Module Problem</option>
+                                    <option value="Account Problem">Account Problem</option>
+                                    <option value="General Feedback">General Feedback</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ticketSubjectInput" class="field-label">Subject</label>
+                                <input type="text" id="ticketSubjectInput" class="search-box"
+                                    placeholder="Brief summary of your issue" required>
+                            </div>
+                        </div>
+                        <div style="margin-bottom:14px;">
+                            <label for="ticketDescInput" class="field-label">Description</label>
+                            <textarea id="ticketDescInput" class="search-box" rows="4"
+                                style="width:100%;max-width:100%;resize:vertical;"
+                                placeholder="Describe what happened and any steps to reproduce..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                    </form>
+                </div>
+
+                <!-- 5. Application User Guide -->
+                <div class="simple-card" style="margin-top:20px;">
+                    <h3 class="help-section-title">📖 Application User Guide</h3>
+                    <div class="help-guide-grid">
+                        <div class="help-module-item"><strong>1. Dashboard</strong>
+                            <p>Open from the sidebar. View conversion stats, Speech-to-ISL converter, live sign preview,
+                                and recent activity.</p>
+                        </div>
+                        <div class="help-module-item"><strong>2. Speech to ISL</strong>
+                            <p>Click <em>Start Speaking</em> on the Dashboard to convert spoken English into ISL sign
+                                videos.</p>
+                        </div>
+                        <div class="help-module-item"><strong>3. ISL to Text</strong>
+                            <p>Open from the sidebar. Use live webcam or upload a sign video to translate ISL gestures
+                                into English.</p>
+                        </div>
+                        <div class="help-module-item"><strong>4. ISL Learning</strong>
+                            <p>Open from the sidebar. Track overview stats, search/filter A–Z signs, watch lessons, take
+                                quizzes, and review completed signs.</p>
+                        </div>
+                        <div class="help-module-item"><strong>5. Emergency Communication</strong>
+                            <p>Open from the sidebar. Trigger urgent phrases by category, search, custom message,
+                                speech, or full-screen mode.</p>
+                        </div>
+                        <div class="help-module-item"><strong>6. Conversion History</strong>
+                            <p>Open from the sidebar. View or delete your past speech and ISL translations.</p>
+                        </div>
+                        <div class="help-module-item"><strong>7. Favorites</strong>
+                            <p>Open from the sidebar. Search, sort, filter by A–Z category, paginate, and rewatch your
+                                saved signs.</p>
+                        </div>
+                        <div class="help-module-item"><strong>8. Profile</strong>
+                            <p>Open from the sidebar. Manage your username, email, profile photo, password, and account
+                                activity stats.</p>
+                        </div>
+                        <div class="help-module-item"><strong>9. Settings</strong>
+                            <p>Open from the sidebar. Customize speech locale, video autoplay/speed/loop, accessibility,
+                                and notifications.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Detail Modal (Getting Started & Troubleshooting) -->
+                <div id="helpDetailModal" class="learn-modal-backdrop" style="display:none;" role="dialog"
+                    aria-modal="true" aria-labelledby="helpModalTitle">
+                    <div class="learn-modal-card">
+                        <div class="learn-modal-header">
+                            <div>
+                                <small class="learn-modal-kicker" id="helpModalKicker">GUIDE</small>
+                                <h2 id="helpModalTitle">—</h2>
+                            </div>
+                            <button type="button" class="btn" id="helpModalCloseTopBtn" aria-label="Close">✕</button>
+                        </div>
+                        <div id="helpModalBody" class="learn-modal-meaning" style="margin-bottom:16px;"></div>
+                        <div class="learn-modal-actions">
+                            <button type="button" class="btn btn-primary" id="helpModalCloseBtn">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                Speech to Indian Sign Language Converter · Accessibility through technology
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'dashboard/js/script.js' %}?v=10.1"></script>
+
+</body>
+
+</html>

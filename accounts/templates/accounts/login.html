@@ -1,0 +1,335 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Speech to ISL</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}?v=3.0">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- ================= LEFT SIDE ================= -->
+        <section class="auth-left">
+
+            <!-- BRAND -->
+            <div class="brand">
+                <div class="brand-icon">🤟</div>
+
+                <div class="brand-text">
+                    <h2>Speech to ISL</h2>
+                    <p>Indian Sign Language Converter</p>
+                </div>
+            </div>
+
+            <!-- AI BADGE -->
+            <div class="ai-badge">
+                ✦ AI POWERED COMMUNICATION
+            </div>
+
+            <!-- MAIN HEADING -->
+            <h1>
+                Connect through<br>
+                <span>communication.</span>
+            </h1>
+
+            <p class="description">
+                Convert speech into meaningful Indian Sign Language and make
+                communication easier, smarter and more accessible.
+            </p>
+
+            <div class="auth-hero-bottom">
+                <!-- GIRL IMAGE -->
+                <div class="girl-area">
+
+                    <div class="girl-glow"></div>
+
+                    <img
+                        src="{% static 'accounts/images/login-girl.png' %}"
+                        alt="Indian Sign Language"
+                        class="login-girl"
+                    >
+
+                </div>
+
+                <!-- FEATURES -->
+                <div class="features">
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            🎙️
+                        </div>
+
+                        <div>
+                            <h3>Speech Recognition</h3>
+                            <p>Convert spoken words into text</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            🤟
+                        </div>
+
+                        <div>
+                            <h3>ISL Conversion</h3>
+                            <p>Display meaningful sign language</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            🌐
+                        </div>
+
+                        <div>
+                            <h3>English Only Support</h3>
+                            <p>English Speech &amp; Text to ISL</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DECORATIVE WAVE -->
+            <div class="bottom-wave wave-one"></div>
+            <div class="bottom-wave wave-two"></div>
+
+            <div class="inclusion">
+                Inclusion<br>
+                matters ♡
+            </div>
+
+        </section>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <section class="auth-right">
+
+            <div class="login-card">
+
+                <!-- USER ICON -->
+                <div class="login-icon">
+                    👤
+                </div>
+
+                <!-- HEADER -->
+                <div class="login-header">
+
+                    <h2>
+                        Welcome <span>Back</span>
+                    </h2>
+
+                    <p>
+                        Sign in to continue to your account
+                    </p>
+
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="auth-alert {% if message.tags %}{{ message.tags }}{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- LOGIN FORM -->
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- USERNAME -->
+                    <div class="input-group">
+
+                        <label for="username">
+                            Name, Username or Email
+                        </label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">
+                                👤
+                            </span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username or email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword()"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+                    <div class="login-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a href="#" class="forgot">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+
+                        <span>Login to Dashboard</span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- OR -->
+                <div class="or-divider">
+
+                    <span></span>
+
+                    <p>OR</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE -->
+                <a
+                    href="{% url 'google_login' %}"
+                    class="google-button"
+                >
+
+                    <span class="google-icon">
+                        G
+                    </span>
+
+                    <span>
+                        Continue with Google
+                    </span>
+
+                </a>
+
+
+                <!-- REGISTER -->
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <a href="{% url 'register' %}">
+                        Create Account
+                    </a>
+
+                </div>
+
+
+                <!-- SECURITY -->
+                <div class="security">
+
+                    🔒 Your account information is securely protected.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+    } else {
+
+        password.type = "password";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

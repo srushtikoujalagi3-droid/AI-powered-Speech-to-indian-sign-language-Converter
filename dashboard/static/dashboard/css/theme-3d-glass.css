@@ -1,0 +1,696 @@
+/* =========================================================
+   UNIFIED 3D GLASSMORPHIC DESIGN SYSTEM TOKENS & UTILITIES
+   ========================================================= */
+:root {
+    --bg-canvas: #ede9fe;
+    --bg-surface: rgba(244, 239, 255, 0.88);
+    --bg-surface-strong: #e9e0ff;
+    --bg-input: #f3e8ff;
+    --border-lavender: rgba(124, 58, 237, 0.2);
+    --accent-lavender: #7c3aed;
+    --text-primary: #1e1b4b;
+    --text-muted: #5b527a;
+    --glass-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 242, 255, 0.82) 100%);
+    --glass-border: 1px solid rgba(167, 139, 250, 0.30);
+    --glass-shadow-3d: 0 12px 28px rgba(82, 58, 168, 0.09), 0 2px 6px rgba(82, 58, 168, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+body:not(.high-contrast),
+.dashboard-main,
+.content-wrapper {
+    background:
+        radial-gradient(circle at 15% 10%, rgba(167, 139, 250, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(196, 181, 253, 0.35), transparent 50%),
+        var(--bg-canvas);
+    color: var(--text-primary);
+}
+
+body:not(.high-contrast) .sidebar,
+body:not(.high-contrast) .topbar {
+    background: rgba(237, 230, 255, 0.92);
+    border-color: var(--border-lavender);
+}
+
+body:not(.high-contrast) .stat-card,
+body:not(.high-contrast) .history-card,
+body:not(.high-contrast) .quiz-card,
+body:not(.high-contrast) .panel-card,
+body:not(.high-contrast) .panel,
+body:not(.high-contrast) .simple-card,
+body:not(.high-contrast) .sign-card,
+body:not(.high-contrast) .fav-card,
+body:not(.high-contrast) .emergency-card,
+body:not(.high-contrast) .settings-card,
+body:not(.high-contrast) .help-card,
+body:not(.high-contrast) .learning-overview-card,
+body:not(.high-contrast) #quizHistoryPanel {
+    background: var(--bg-surface) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-lavender);
+    box-shadow: 0 10px 28px rgba(91, 33, 182, 0.08);
+}
+
+body:not(.high-contrast) .search-input,
+body:not(.high-contrast) .form-control,
+body:not(.high-contrast) select {
+    background: var(--bg-input);
+    border-color: var(--border-lavender);
+    color: var(--text-primary);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow-3d);
+    border-radius: 16px;
+}
+
+.glass-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(124, 92, 250, 0.12);
+    border: 1px solid rgba(124, 92, 250, 0.28);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.glass-btn-primary {
+    background: linear-gradient(135deg, #7C5CFA 0%, #6344E8 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(108, 76, 240, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.quiz-video-frame {
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    background: #0f0b1d;
+}
+
+/* Upgraded 3D Gradient Icon Badges */
+.stat-card .stat-icon {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 16px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px !important;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    flex-shrink: 0;
+}
+
+.stat-card .stat-icon.purple {
+    background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%) !important;
+    color: #6D28D9 !important;
+}
+
+.stat-card .stat-icon.blue {
+    background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%) !important;
+    color: #0369A1 !important;
+}
+
+.stat-card .stat-icon.pink {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+    color: #B45309 !important;
+}
+
+.stat-card .stat-icon.cyan {
+    background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%) !important;
+    color: #047857 !important;
+}
+
+.sidebar .nav-link .nav-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(237, 233, 254, 0.85) 100%) !important;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    box-shadow: 0 3px 8px rgba(91, 33, 182, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    font-size: 16px !important;
+    flex-shrink: 0;
+}
+
+.sidebar .nav-link.active .nav-icon {
+    background: rgba(255, 255, 255, 0.24) !important;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Sign Index Cards */
+.sign-index-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 16px;
+}
+
+.sign-alpha-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.sign-alpha-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(124, 58, 237, 0.22);
+    background: rgba(244, 239, 255, 0.85);
+    color: #1e1b4b;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sign-alpha-btn.is-active {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #7c3aed;
+}
+
+.sign-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+}
+
+.sign-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(245, 240, 255, 0.9);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    color: #1e1b4b;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.sign-tile:hover {
+    transform: translateY(-2px);
+    border-color: #7c3aed;
+    box-shadow: 0 8px 20px rgba(91, 33, 182, 0.12);
+}
+
+/* ISL Studio Grid, Dropzone & Result Card */
+.isl-studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.isl-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(245, 240, 255, 0.92), rgba(237, 233, 254, 0.78));
+    border: 2px dashed rgba(124, 58, 237, 0.35);
+    box-shadow: inset 0 2px 10px rgba(91, 33, 182, 0.05);
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.isl-dropzone:hover,
+.isl-dropzone.is-dragover {
+    border-color: #7c3aed;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(91, 33, 182, 0.12);
+}
+
+.isl-result-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(248, 245, 255, 0.92);
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    box-shadow: 0 10px 26px rgba(91, 33, 182, 0.08);
+}
+
+.isl-confidence-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.14);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.isl-confidence-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c3aed, #22c55e);
+    transition: width 0.25s ease;
+}
+
+/* Learn Sign Card Thumbnails & Semantic Quiz KPIs */
+.learn-sign-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(245, 240, 255, 0.9);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    box-shadow: 0 8px 22px rgba(91, 33, 182, 0.07);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.learn-sign-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(91, 33, 182, 0.14);
+}
+
+.learn-sign-card__thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #1e1b4b;
+    overflow: hidden;
+}
+
+.learn-sign-card__badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(22, 163, 74, 0.92);
+    color: #fff;
+}
+
+.quiz-stat-card--correct { border-left: 4px solid #16a34a; background: rgba(240, 253, 244, 0.9); }
+.quiz-stat-card--wrong   { border-left: 4px solid #dc2626; background: rgba(254, 242, 242, 0.9); }
+.quiz-stat-card--acc     { border-left: 4px solid #7c3aed; background: rgba(245, 243, 255, 0.92); }
+
+.quiz-option-btn.is-correct {
+    background: rgba(22, 163, 74, 0.14);
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+}
+
+.quiz-option-btn.is-wrong {
+    background: rgba(220, 38, 38, 0.12);
+    border-color: #dc2626;
+    color: #7f1d1d;
+}
+
+.meaning-option-card.is-correct {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.meaning-option-card.is-wrong {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+#meaningQuestionTitle,
+.meaning-quiz-prompt,
+.quiz-question-heading,
+#quizPromptHeading {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 700;
+    color: #1e1b4b;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+}
+
+#meaningQuizSection .quiz-card,
+#meaningQuizSection .quiz-stage {
+    max-width: 100%;
+    padding: 18px 20px;
+}
+
+#meaningOptionsGrid,
+.meaning-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.meaning-option-card,
+.quiz-video-option-card {
+    padding: 10px;
+    border-radius: 16px;
+}
+
+.meaning-option-card video,
+.meaning-option-card .video-thumb,
+.quiz-video-option-card video {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    min-height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.btn-try-another {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    background: rgba(245, 240, 255, 0.95);
+    color: #4c1d95;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Favorites Card & Modal Polish */
+.favorites-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.favorites-badge {
+    background: rgba(139, 92, 246, 0.14);
+    color: #5b21b6;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.fav-item-card {
+    border: 1px solid rgba(139, 92, 246, 0.16);
+    border-radius: 14px;
+    padding: 14px;
+    background: rgba(248, 245, 255, 0.75);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorites-empty {
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 14px;
+    background: rgba(245, 240, 255, 0.65);
+}
+
+.favorites-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.fav-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: grid;
+    place-items: center;
+    z-index: 999;
+}
+
+.fav-modal-backdrop[hidden],
+.fav-toast[hidden],
+.favorites-empty[hidden],
+.favorites-pagination[hidden] {
+    display: none;
+}
+
+.fav-modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 380px;
+    width: 92%;
+    box-shadow: 0 20px 45px rgba(30, 27, 75, 0.22);
+}
+
+.fav-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.fav-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #14532d;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+}
+
+.btn-primary-lavender,
+.btn-page {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary-lavender {
+    background: #6d4aff;
+    color: #fff;
+    margin-top: 12px;
+}
+
+/* ===== Global Dashboard Readability Scale ===== */
+html {
+    font-size: 17px;
+}
+
+body {
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+/* Sidebar & Top Header */
+.sidebar,
+.sidebar a,
+.sidebar button,
+.nav-item,
+.topbar,
+.topbar input,
+.topbar button {
+    font-size: 15px !important;
+}
+
+.topbar h1,
+.welcome-title,
+.dashboard-greeting {
+    font-size: 28px !important;
+}
+
+/* Card Headings & Subtitles across ALL sections */
+.card h2,
+.card h3,
+.section-title,
+.panel-title,
+.quick-action-title,
+.recent-conversions-title {
+    font-size: 19px !important;
+}
+
+.card p,
+.card small,
+.subtitle,
+.muted-text,
+.helper-text,
+.quick-action-desc,
+.kpi-label,
+.kpi-subtext {
+    font-size: 14px !important;
+}
+
+/* KPI Numbers (148, 10, 3, 1, etc.) */
+.kpi-value,
+.stat-value,
+.stat-number {
+    font-size: 30px !important;
+}
+
+/* Inputs, Speech Box, Buttons, Badges */
+textarea,
+input[type="text"],
+input[type="search"],
+select,
+button,
+.btn,
+.badge,
+.pill,
+.status-badge {
+    font-size: 15px !important;
+}
+
+/* Pipeline Steps & Recent Conversions */
+.pipeline-step,
+.step-card,
+.recent-item,
+.history-row,
+.emergency-banner {
+    font-size: 15px !important;
+}
+
+/* ===== Main Dashboard Full-Text Scale ===== */
+:root {
+    --dash-base: 17.5px;
+}
+
+html {
+    font-size: var(--dash-base);
+}
+
+body {
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.welcome-title,
+.dashboard-greeting,
+[class*="welcome"] h1 {
+    font-size: 30px !important;
+}
+
+.welcome-subtitle,
+[class*="welcome"] p {
+    font-size: 15.5px !important;
+}
+
+.search-input,
+[placeholder*="Search dashboard"],
+.logout-btn {
+    font-size: 15px !important;
+}
+
+.kpi-title,
+.stat-label {
+    font-size: 15px !important;
+}
+
+.kpi-value,
+.stat-number {
+    font-size: 32px !important;
+}
+
+.kpi-caption,
+.stat-subtext {
+    font-size: 13.5px !important;
+}
+
+.panel-heading,
+.card-header h2,
+.card-header h3 {
+    font-size: 20px !important;
+}
+
+.field-label,
+.status-pill,
+.word-count,
+.duration-text {
+    font-size: 14.5px !important;
+}
+
+textarea,
+.speech-textarea,
+.text-input,
+.convert-btn,
+.action-btn {
+    font-size: 15.5px !important;
+}
+
+.pipeline-card-title {
+    font-size: 15.5px !important;
+}
+
+.pipeline-card-sub {
+    font-size: 13.5px !important;
+}
+
+.quick-action-card h3,
+.quick-action-card .title {
+    font-size: 16.5px !important;
+}
+
+.quick-action-card p,
+.quick-action-card .desc {
+    font-size: 14px !important;
+}
+
+.current-sign-value {
+    font-size: 24px !important;
+}
+
+.progress-big-number {
+    font-size: 30px !important;
+}
+
+.progress-meta,
+.progress-percent {
+    font-size: 14.5px !important;
+}
+
+.recent-conversion-item,
+.recent-item-title {
+    font-size: 15px !important;
+    line-height: 1.45;
+}
+
+.recent-item-meta {
+    font-size: 13.5px !important;
+}
+
+button,
+.btn,
+a[href*="history"],
+a[href*="learning"],
+a[href*="emergency"] {
+    white-space: nowrap;
+}
+
+.video-preview-hidden {
+    display: none !important;
+}

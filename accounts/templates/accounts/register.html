@@ -1,0 +1,549 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Speech to ISL</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}?v=3.0">
+</head>
+
+<body>
+
+<div class="register-page">
+
+    <div class="register-container">
+
+        <!-- ==================================================
+             LEFT SIDE
+             ================================================== -->
+
+        <section class="register-left">
+
+            <!-- BRAND -->
+            <div class="register-brand">
+
+                <div class="register-brand-icon">
+                    🤟
+                </div>
+
+                <div>
+                    <h2>Speech to ISL</h2>
+                    <p>Indian Sign Language Converter</p>
+                </div>
+
+            </div>
+
+
+            <!-- TOP RIGHT TEXT -->
+
+            <div class="register-tech">
+                <span>Bridging Communication</span>
+                <span>Through Technology</span>
+            </div>
+
+
+            <!-- HERO -->
+
+            <div class="register-hero">
+
+                <h1>
+                    Your Journey
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Create your account and be a part of
+                    a more inclusive world.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="register-features">
+
+                <!-- FEATURE 1 -->
+
+                <div class="register-feature">
+
+                    <div class="register-feature-icon">
+                        ♙
+                    </div>
+
+                    <div>
+                        <h3>Personalized Experience</h3>
+                        <p>Save your preferences &amp; history</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="register-feature">
+
+                    <div class="register-feature-icon">
+                        💌
+                    </div>
+
+                    <div>
+                        <h3>Learning Mode</h3>
+                        <p>Practice ISL at your own pace</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="register-feature">
+
+                    <div class="register-feature-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+                        <h3>Emergency Support</h3>
+                        <p>Quick help when you need it</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM WAVES -->
+
+            <div class="register-waves">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                <div class="wave-text">
+                    Together<br>
+                    we communicate ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RIGHT SIDE
+             ================================================== -->
+
+        <section class="register-right">
+
+            <div class="register-card">
+
+
+                <!-- ICON -->
+
+                <div class="register-user-icon">
+                    👥
+                </div>
+
+
+                <!-- HEADER -->
+
+                <div class="register-card-header">
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Join us and start your ISL journey
+                    </p>
+
+                </div>
+
+
+                <!-- DJANGO ERRORS & MESSAGES -->
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="auth-alert {% if message.tags %}{{ message.tags }}{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% if form.non_field_errors %}
+
+                    <div class="register-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- FORM -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <!-- USERNAME / ENTERED NAME -->
+
+                    <div class="register-form-group">
+
+                        <label for="id_username">
+                            Name / Username <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="register-input">
+
+                            <span class="input-icon">
+                                ♙
+                            </span>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="id_username"
+                                placeholder="Enter your name or username"
+                                value="{{ form.username.value|default:'' }}"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                        {% if form.username.errors %}
+                            <div class="field-error">
+                                {{ form.username.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="register-form-group">
+
+                        <label for="id_email">
+                            Email <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="register-input">
+
+                            <span class="input-icon">
+                                ✉
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                id="id_email"
+                                placeholder="Enter your email"
+                                value="{{ form.email.value|default:'' }}"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                        {% if form.email.errors %}
+                            <div class="field-error">
+                                {{ form.email.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="register-form-group">
+
+                        <label for="id_password1">
+                            Password <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="register-input">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password1"
+                                id="id_password1"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-eye"
+                                onclick="togglePassword('id_password1', this)"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                        <div class="password-helper" id="passwordHelper" aria-live="polite">
+                            <p class="password-suggestion" id="passwordSuggestion">
+                                Use at least 8 characters with uppercase, lowercase, a number, and a special character (e.g. Sign@2026!).
+                            </p>
+                            <ul class="password-rules">
+                                <li class="password-rule unmet" data-rule="length"><span class="rule-dot">○</span> 8+ characters</li>
+                                <li class="password-rule unmet" data-rule="upper"><span class="rule-dot">○</span> Uppercase (A-Z)</li>
+                                <li class="password-rule unmet" data-rule="lower"><span class="rule-dot">○</span> Lowercase (a-z)</li>
+                                <li class="password-rule unmet" data-rule="number"><span class="rule-dot">○</span> Number (0-9)</li>
+                                <li class="password-rule unmet" data-rule="special"><span class="rule-dot">○</span> Special (@#!$)</li>
+                            </ul>
+                        </div>
+
+                        {% if form.password1.errors %}
+                            <div class="field-error">
+                                {{ form.password1.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="register-form-group">
+
+                        <label for="id_password2">
+                            Confirm Password <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="register-input">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password2"
+                                id="id_password2"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-eye"
+                                onclick="togglePassword('id_password2', this)"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                        <div class="password-match-hint" id="passwordMatchHint" aria-live="polite"></div>
+
+                        {% if form.password2.errors %}
+                            <div class="field-error">
+                                {{ form.password2.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="create-account-button"
+                    >
+
+                        <span>Create Account</span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- DIVIDER -->
+
+                <div class="register-divider">
+
+                    <span></span>
+
+                    <p>OR</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE -->
+
+                <a
+                    href="{% url 'google_login' %}?source=register"
+                    class="google-register"
+                >
+
+                    <span class="google-circle">
+                        G
+                    </span>
+
+                    <span>
+                        Continue with Google
+                    </span>
+
+                </a>
+
+
+                <!-- LOGIN -->
+
+                <div class="already-account">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     PASSWORD TOGGLE
+     ================================================== -->
+
+<script>
+
+function togglePassword(fieldId, button) {
+
+    const field = document.getElementById(fieldId);
+
+    if (field.type === "password") {
+
+        field.type = "text";
+        button.textContent = "◉";
+
+    } else {
+
+        field.type = "password";
+        button.textContent = "◉";
+
+    }
+
+}
+
+(function () {
+    const pw1 = document.getElementById("id_password1");
+    const pw2 = document.getElementById("id_password2");
+    const suggestionEl = document.getElementById("passwordSuggestion");
+    const matchHintEl = document.getElementById("passwordMatchHint");
+    const ruleEls = {
+        length: document.querySelector('.password-rule[data-rule="length"]'),
+        upper: document.querySelector('.password-rule[data-rule="upper"]'),
+        lower: document.querySelector('.password-rule[data-rule="lower"]'),
+        number: document.querySelector('.password-rule[data-rule="number"]'),
+        special: document.querySelector('.password-rule[data-rule="special"]')
+    };
+
+    function updateMatchHint() {
+        if (!pw1 || !pw2 || !matchHintEl) return;
+        const v1 = pw1.value;
+        const v2 = pw2.value;
+        if (!v2) {
+            matchHintEl.textContent = "";
+            matchHintEl.className = "password-match-hint";
+            return;
+        }
+        if (v1 === v2) {
+            matchHintEl.textContent = "✓ Passwords match.";
+            matchHintEl.className = "password-match-hint match";
+        } else {
+            matchHintEl.textContent = "Passwords do not match yet.";
+            matchHintEl.className = "password-match-hint mismatch";
+        }
+    }
+
+    function updatePasswordGuide() {
+        if (!pw1 || !suggestionEl) return;
+        const val = pw1.value;
+        const checks = {
+            length: val.length >= 8,
+            upper: /[A-Z]/.test(val),
+            lower: /[a-z]/.test(val),
+            number: /\d/.test(val),
+            special: /[^A-Za-z0-9]/.test(val)
+        };
+
+        Object.keys(checks).forEach(function (key) {
+            const el = ruleEls[key];
+            if (!el) return;
+            const dot = el.querySelector(".rule-dot");
+            if (checks[key]) {
+                el.classList.add("met");
+                el.classList.remove("unmet");
+                if (dot) dot.textContent = "✓";
+            } else {
+                el.classList.remove("met");
+                el.classList.add("unmet");
+                if (dot) dot.textContent = "○";
+            }
+        });
+
+        if (!val) {
+            suggestionEl.className = "password-suggestion";
+            suggestionEl.textContent =
+                "Use at least 8 characters with uppercase, lowercase, a number, and a special character (e.g. Sign@2026!).";
+        } else {
+            const missing = [];
+            if (!checks.length) missing.push((8 - val.length) + " more character(s)");
+            if (!checks.upper) missing.push("an uppercase letter (A-Z)");
+            if (!checks.lower) missing.push("a lowercase letter (a-z)");
+            if (!checks.number) missing.push("a number (0-9)");
+            if (!checks.special) missing.push("a special character (@, #, !, $)");
+
+            if (missing.length === 0) {
+                suggestionEl.className = "password-suggestion valid";
+                suggestionEl.textContent = "✓ Strong password format! Ready to create your account.";
+            } else {
+                suggestionEl.className = "password-suggestion";
+                suggestionEl.textContent = "Suggestion: add " + missing.join(", ") + " (e.g. Sign@2026!).";
+            }
+        }
+
+        updateMatchHint();
+    }
+
+    if (pw1) {
+        pw1.addEventListener("input", updatePasswordGuide);
+    }
+    if (pw2) {
+        pw2.addEventListener("input", updateMatchHint);
+    }
+})();
+
+</script>
+
+</body>
+</html>
