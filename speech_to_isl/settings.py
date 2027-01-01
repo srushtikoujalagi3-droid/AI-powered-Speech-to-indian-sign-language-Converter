@@ -22,11 +22,13 @@ if _env_file.is_file():
 
 
 # SECURITY
-SECRET_KEY = 'PASTE_YOUR_EXISTING_SECRET_KEY_HERE'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'PASTE_YOUR_EXISTING_SECRET_KEY_HERE')
 
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,.onrender.com').split(',') if h.strip()
+]
 
 
 # APPLICATIONS
@@ -54,6 +56,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+import importlib.util
+if importlib.util.find_spec('whitenoise') is not None:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 
 ROOT_URLCONF = 'speech_to_isl.urls'
@@ -120,6 +126,7 @@ USE_TZ = True
 
 # STATIC FILES
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # MEDIA FILES (IMPORTANT FOR ISL VIDEOS)
