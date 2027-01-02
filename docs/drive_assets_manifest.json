@@ -1,0 +1,24 @@
+{
+  "note": "15 Google Drive file IDs provided (16th link was truncated in notes). Download locally into media/signs/videos/ (for ISLRTC signs) or media/practice_quiz/ (for Practice Quiz clips). Large media/ files are excluded from Git via .gitignore.",
+  "target_folders": {
+    "islrtc_signs": "media/signs/videos/",
+    "practice_quiz": "media/practice_quiz/"
+  },
+  "assets": [
+    { "id": "1UYUPtzglmc8YqNS23YDJhB6kPmiQr2fZ", "url": "https://drive.google.com/file/d/1UYUPtzglmc8YqNS23YDJhB6kPmiQr2fZ/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1FVXhofMCLNMVNSVv1eJNzxfmCOubGbmg", "url": "https://drive.google.com/file/d/1FVXhofMCLNMVNSVv1eJNzxfmCOubGbmg/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1d0OsOaqfaZtpJbBAyjL3EUqC1cZs8XWX", "url": "https://drive.google.com/file/d/1d0OsOaqfaZtpJbBAyjL3EUqC1cZs8XWX/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "12rntXA2IcoId7QK8yh9fl9gu_Irrd1bz", "url": "https://drive.google.com/file/d/12rntXA2IcoId7QK8yh9fl9gu_Irrd1bz/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1s74qnXFywqYgDyoqYEVzyd74Hg4FtEOE", "url": "https://drive.google.com/file/d/1s74qnXFywqYgDyoqYEVzyd74Hg4FtEOE/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "12GUOqTZBcxDDN_-xoMNtSs_iXUKi5kAy", "url": "https://drive.google.com/file/d/12GUOqTZBcxDDN_-xoMNtSs_iXUKi5kAy/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1443Q5M7Ms2o-vETEadGTSLb6FBQn7N92", "url": "https://drive.google.com/file/d/1443Q5M7Ms2o-vETEadGTSLb6FBQn7N92/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1De_Z4trQ2CEWDkjT-2FfWNg0dOOHxmBB", "url": "https://drive.google.com/file/d/1De_Z4trQ2CEWDkjT-2FfWNg0dOOHxmBB/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1jpLhZ2C-ymXv0SnTpwopsVUVeMc44D_d", "url": "https://drive.google.com/file/d/1jpLhZ2C-ymXv0SnTpwopsVUVeMc44D_d/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1egD9S1lgLmjE8Lq_2IYS2tVzR7CHuW61", "url": "https://drive.google.com/file/d/1egD9S1lgLmjE8Lq_2IYS2tVzR7CHuW61/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1-t24Clhi3RuXUOTU5TI955TR5aQGhrk9", "url": "https://drive.google.com/file/d/1-t24Clhi3RuXUOTU5TI955TR5aQGhrk9/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1vh4_i5qj4INb4fpxStJPb2sJeGlseqJO", "url": "https://drive.google.com/file/d/1vh4_i5qj4INb4fpxStJPb2sJeGlseqJO/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1KYri17xsxBOzmRz7ooIotWaupEa_cdH8", "url": "https://drive.google.com/file/d/1KYri17xsxBOzmRz7ooIotWaupEa_cdH8/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1a2-SkrgDOUjHsKSTy3l8IN-P5Eh-He7z", "url": "https://drive.google.com/file/d/1a2-SkrgDOUjHsKSTy3l8IN-P5Eh-He7z/view?usp=drive_link", "status": "pending_local_download" },
+    { "id": "1Efvyo7PhdzmF5vnoIS8skVqDmqXv_Pu3", "url": "https://drive.google.com/file/d/1Efvyo7PhdzmF5vnoIS8skVqDmqXv_Pu3/view?usp=drive_link", "status": "pending_local_download" }
+  ]
+}
